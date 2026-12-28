@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Car - Hot Wheels Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html"><img src="images/hotwheels-logo.png" alt="Hot Wheels Logo" class="logo"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="for-sale.html">For Sale</a></li>
+                    <li><a href="collectors.html">Collectors</a></li>
+                    <li><a href="sell-your-car.html" class="active">Sell Your Car</a></li>
+                    <li><a href="community.html">Community</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="login.html?form=signup" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header page-header-angled">
+            <div class="container">
+                <p class="breadcrumb-nav"><a href="index.html">Home</a> &gt; Seller Studio</p>
+                <h1>3D Diecast Seller Studio</h1>
+                <p>Choose your casting silhouette, pick a paint finish, inspect it in 3D, and publish to the showroom.</p>
+            </div>
+        </section>
+
+        <section class="container" style="margin-top: 2.25rem; margin-bottom: 4.5rem;">
+            <div class="form-container" style="margin: 0 auto; max-width: 1120px;">
+                <div class="sell-stepper">
+                    <div class="sell-step-pill">
+                        <span>1</span>
+                        <div><strong>Silhouette &amp; Paint</strong><small>Click body style &amp; color swatch</small></div>
+                    </div>
+                    <div class="sell-step-pill">
+                        <span>2</span>
+                        <div><strong>Details &amp; Grade</strong><small>Price, year &amp; card condition</small></div>
+                    </div>
+                    <div class="sell-step-pill">
+                        <span>3</span>
+                        <div><strong>Live 3D &amp; Publish</strong><small>Instant local showroom listing</small></div>
+                    </div>
+                </div>
+
+                <div class="sell-layout">
+                    <form id="sell-car-form">
+                        <div class="form-group">
+                            <label>1. Choose Casting Silhouette</label>
+                            <div class="silhouette-grid" id="silhouette-grid">
+                                <button type="button" class="silhouette-tile active" data-body="muscle">Muscle</button>
+                                <button type="button" class="silhouette-tile" data-body="exotic">Exotic / GT</button>
+                                <button type="button" class="silhouette-tile" data-body="jdm">JDM Tuner</button>
+                                <button type="button" class="silhouette-tile" data-body="original">HW Original</button>
+                                <button type="button" class="silhouette-tile" data-body="pickup">Pickup Truck</button>
+                                <button type="button" class="silhouette-tile" data-body="vintage">Vintage Redline</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>2. Choose Paint Finish (<span id="selected-paint-name" style="color:#FF6600;">Track Orange</span>)</label>
+                            <div class="swatch-row" id="paint-swatches">
+                                <button type="button" class="paint-swatch active" data-hex="#FF6600" data-name="Track Orange" style="background:#FF6600;" title="Track Orange"></button>
+                                <button type="button" class="paint-swatch" data-hex="#00529B" data-name="Bayside Blue" style="background:#00529B;" title="Bayside Blue"></button>
+                                <button type="button" class="paint-swatch" data-hex="#D49B2A" data-name="Spectraflame Gold" style="background:#D49B2A;" title="Spectraflame Gold"></button>
+                                <button type="button" class="paint-swatch" data-hex="#C62828" data-name="Crimson Red" style="background:#C62828;" title="Crimson Red"></button>
+                                <button type="button" class="paint-swatch" data-hex="#26292E" data-name="Matte Black" style="background:#26292E;" title="Matte Black"></button>
+                                <button type="button" class="paint-swatch" data-hex="#2E8B57" data-name="Metalflake Green" style="background:#2E8B57;" title="Metalflake Green"></button>
+                                <button type="button" class="paint-swatch" data-hex="#5E35B1" data-name="Plum Crazy Purple" style="background:#5E35B1;" title="Plum Crazy Purple"></button>
+                                <button type="button" class="paint-swatch" data-hex="#DCE2E8" data-name="Pearl White" style="background:#DCE2E8;" title="Pearl White"></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="car-name">Car Name</label>
+                            <input type="text" id="car-name" placeholder="e.g., '69 Chevelle SS 396" required>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="car-price">Asking Price ($)</label>
+                                <input type="number" id="car-price" placeholder="24.00" value="24.00" step="0.50" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="car-year">Release Year</label>
+                                <input type="number" id="car-year" value="2024" min="1968" max="2026" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="car-category">Category</label>
+                                <select id="car-category">
+                                    <option value="Mainlines">Mainlines</option>
+                                    <option value="Super Treasure Hunts">Super Treasure Hunts</option>
+                                    <option value="Premium / RLC">Premium / RLC</option>
+                                    <option value="Redlines">Redlines</option>
+                                    <option value="Custom Builds">Custom Builds</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="car-series">Series</label>
+                                <input type="text" id="car-series" placeholder="e.g., Muscle Mania" value="HW Originals" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Condition Grade</label>
+                            <div class="topic-pills" id="condition-pills" style="margin-bottom:0;">
+                                <button type="button" class="topic-pill active" data-cond="Mint on Card (MOC)">Mint on Card (MOC)</button>
+                                <button type="button" class="topic-pill" data-cond="Loose - Mint">Loose - Mint</button>
+                                <button type="button" class="topic-pill" data-cond="Loose - Played With">Loose - Played With</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="car-description">Collector Notes &amp; Description</label>
+                            <textarea id="car-description" placeholder="Describe card corners, base stamp, Real Riders, or custom work." required></textarea>
+                        </div>
+
+                        <button type="submit" class="cta-btn" style="width: 100%;">Publish Listing to Showroom</button>
+                    </form>
+
+                    <div style="position: sticky; top: 96px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+                            <p style="font-weight: 700; color: #00529B; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">Live 3D &amp; Card Studio</p>
+                            <button type="button" id="toggle-preview-mode" class="btn-outline" style="padding:0.28rem 0.65rem; font-size:0.76rem;">Hide 3D</button>
+                        </div>
+
+                        <div id="sell-3d-wrap" style="margin-bottom: 1rem;">
+                            <div class="hw3d-stage hw3d-stage-compact" id="sell-3d-stage">
+                                <span class="hw3d-hint">Drag to inspect your 3D casting</span>
+                            </div>
+                        </div>
+
+                        <article class="car-card" id="live-preview-card"></article>
+
+                        <div class="payout-summary">
+                            <div>
+                                <span style="font-size:0.78rem; color:#dce6f0; display:block; text-transform:uppercase;">Estimated Net Payout (After 5% Fee)</span>
+                                <span style="font-size:0.84rem; color:#b8c4d0;">Zero upfront listing fee</span>
+                            </div>
+                            <strong id="net-payout-value">$22.80</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-grid" style="margin-top: 3rem; margin-bottom: 0;">
+                    <div class="info-card" style="border-top: 4px solid #FF6600;">
+                        <h3>Photography Tips</h3>
+                        <p style="color: #555; font-size: 0.92rem;">Clear, well-lit photos increase sales by 40%. Capture card corners, the base stamp, and any blister imperfections.</p>
+                    </div>
+                    <div class="info-card" style="border-top: 4px solid #00529B;">
+                        <h3>Pricing Your Item</h3>
+                        <p style="color: #555; font-size: 0.92rem;">Browse comparable castings in our <a href="for-sale.html" style="color: #00529B; font-weight: 700;">For Sale</a> showroom or ask fellow collectors in the Community Paddock.</p>
+                    </div>
+                    <div class="info-card" style="border-top: 4px solid #FF6600;">
+                        <h3>Packaging Properly</h3>
+                        <p style="color: #555; font-size: 0.92rem;">Never ship a carded car in a bubble mailer alone. Always use a rigid box, bubble wrap, and a clear protector case.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="hw3d.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const HW = window.HWMarketplace;
+            const form = document.getElementById('sell-car-form');
+            const previewCard = document.getElementById('live-preview-card');
+            const sell3dWrap = document.getElementById('sell-3d-wrap');
+            const toggleModeBtn = document.getElementById('toggle-preview-mode');
+
+            const nameEl = document.getElementById('car-name');
+            const priceEl = document.getElementById('car-price');
+            const yearEl = document.getElementById('car-year');
+            const catEl = document.getElementById('car-category');
+            const seriesEl = document.getElementById('car-series');
+            const descEl = document.getElementById('car-description');
+            const payoutEl = document.getElementById('net-payout-value');
+            const paintNameEl = document.getElementById('selected-paint-name');
+
+            let selectedBody = 'muscle';
+            let selectedHex = '#FF6600';
+            let selectedColorName = 'Track Orange';
+            let selectedCondition = 'Mint on Card (MOC)';
+
+            let sellViewer = null;
+            if (window.HW3D) {
+                sellViewer = window.HW3D.createViewer(document.getElementById('sell-3d-stage'), {
+                    bodyType: selectedBody,
+                    paintHex: selectedHex,
+                    accentHex: '#FFFFFF',
+                    autoSpin: true
+                });
+            }
+
+            let show3d = true;
+            toggleModeBtn.addEventListener('click', () => {
+                show3d = !show3d;
+                sell3dWrap.style.display = show3d ? 'block' : 'none';
+                toggleModeBtn.textContent = show3d ? 'Hide 3D' : 'Show 3D';
+            });
+
+            document.querySelectorAll('#silhouette-grid .silhouette-tile').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#silhouette-grid .silhouette-tile').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedBody = btn.getAttribute('data-body');
+                    updatePreview();
+                });
+            });
+
+            document.querySelectorAll('#paint-swatches .paint-swatch').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#paint-swatches .paint-swatch').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedHex = btn.getAttribute('data-hex');
+                    selectedColorName = btn.getAttribute('data-name');
+                    paintNameEl.textContent = selectedColorName;
+                    updatePreview();
+                });
+            });
+
+            document.querySelectorAll('#condition-pills .topic-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#condition-pills .topic-pill').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedCondition = btn.getAttribute('data-cond');
+                    updatePreview();
+                });
+            });
+
+            function buildCarFromForm() {
+                const priceNum = parseFloat(priceEl.value);
+                const validPrice = Number.isFinite(priceNum) && priceNum > 0 ? priceNum : 24.00;
+                return {
+                    id: 'custom-' + Date.now(),
+                    name: nameEl.value.trim() || "'69 Chevelle SS 396",
+                    price: validPrice,
+                    year: parseInt(yearEl.value, 10) || 2024,
+                    category: catEl.value,
+                    condition: selectedCondition,
+                    series: seriesEl.value.trim() || 'HW Originals',
+                    color: selectedColorName,
+                    paintHex: selectedHex,
+                    accentHex: selectedHex === '#DCE2E8' ? '#00529B' : '#FFFFFF',
+                    bodyType: selectedBody,
+                    seller: (HW.readStorage(HW.STORAGE_KEYS.USER, null) || {}).username || 'You (Local Seller)',
+                    rating: '5.0',
+                    reviews: 1,
+                    location: 'United States',
+                    featured: false,
+                    description: descEl.value.trim() || 'Clean collector casting ready for your display shelf.'
+                };
+            }
+
+            function updatePreview() {
+                const car = buildCarFromForm();
+                if (sellViewer) sellViewer.setCar(car);
+                payoutEl.textContent = '$' + (car.price * 0.95).toFixed(2);
+
+                previewCard.innerHTML = `
+                    <div class="car-card-media">
+                        <img src="${HW.createCarSvgDataUri(car)}" alt="Preview of ${HW.escapeHtml(car.name)}">
+                        <span class="card-badge">${HW.escapeHtml(car.category)}</span>
+                    </div>
+                    <div class="car-card-body">
+                        <span class="car-card-series">${HW.escapeHtml(car.series)} • ${car.year}</span>
+                        <h3>${HW.escapeHtml(car.name)}</h3>
+                        <div class="car-card-meta">
+                            <span class="meta-pill">${HW.escapeHtml(car.condition)}</span>
+                            <span class="meta-pill">${HW.escapeHtml(car.color)}</span>
+                        </div>
+                        <div class="car-card-footer">
+                            <p class="price">$${car.price.toFixed(2)}</p>
+                            <span class="view-btn" style="opacity:0.85;">Card Preview</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            [nameEl, priceEl, yearEl, catEl, seriesEl, descEl].forEach(el => {
+                el.addEventListener('input', updatePreview);
+                el.addEventListener('change', updatePreview);
+            });
+            updatePreview();
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const newCar = buildCarFromForm();
+                const existingCustom = HW.readStorage(HW.STORAGE_KEYS.CUSTOM_LISTINGS, []);
+                existingCustom.unshift(newCar);
+                HW.writeStorage(HW.STORAGE_KEYS.CUSTOM_LISTINGS, existingCustom);
+
+                HW.showToast(`"${newCar.name}" is now live in For Sale!`);
+                HW.openModal('Listing Published!', `
+                    <div style="text-align:center;">
+                        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🏁</div>
+                        <h4 style="color:#00529B; font-size:1.7rem; margin-bottom:0.5rem;">${HW.escapeHtml(newCar.name)}</h4>
+                        <p style="color:#555; margin-bottom:1.25rem;">Your casting has been saved to this browser's local showroom at <strong>$${newCar.price.toFixed(2)}</strong>.</p>
+                        <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+                            <a href="car-detail.html?name=${encodeURIComponent(newCar.name)}" class="cta-btn">View Listing</a>
+                            <a href="for-sale.html" class="btn-outline">Go to For Sale</a>
+                        </div>
+                    </div>
+                `);
+                form.reset();
+                priceEl.value = '24.00';
+                yearEl.value = '2024';
+                seriesEl.value = 'HW Originals';
+                updatePreview();
+            });
+        });
+    </script>
+</body>
+</html>
