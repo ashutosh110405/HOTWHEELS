@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sale - Hot Wheels Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html"><img src="images/hotwheels-logo.png" alt="Hot Wheels Logo" class="logo"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="for-sale.html" class="active">For Sale</a></li>
+                    <li><a href="collectors.html">Collectors</a></li>
+                    <li><a href="sell-your-car.html">Sell Your Car</a></li>
+                    <li><a href="community.html">Community</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="login.html?form=signup" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header page-header-angled" style="padding-bottom: 5.5rem;">
+            <div class="container">
+                <p class="breadcrumb-nav"><a href="index.html">Home</a> &gt; For Sale Showroom</p>
+                <h1>The Diecast Showroom</h1>
+                <p>Explore verified castings in full-width gallery view, preview any car in 3D, and compare specs side-by-side.</p>
+            </div>
+        </section>
+
+        <section class="container" style="padding-bottom: 5rem;">
+            <!-- Overlapping Showroom Spotlight Banner with 3D Showcase -->
+            <div class="showroom-spotlight scroll-animation">
+                <div>
+                    <span class="bento-tag" style="background:#FF6600; color:#fff;">★ Showroom Highlight</span>
+                    <h2 style="color:#ffffff; margin:0.25rem 0 0.65rem; text-align:left; width:auto;" id="sr-title">'70 Plymouth Superbird</h2>
+                    <p style="color:#dce6f0; font-size:0.95rem; margin-bottom:1.15rem;" id="sr-desc">A legendary NASCAR aero warrior famous for its towering rear wing, aerodynamic nose cone, and unmistakable #43 heritage styling.</p>
+                    <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+                        <strong style="font-size:1.85rem; color:#FF6600;" id="sr-price">$45.00</strong>
+                        <button type="button" class="cta-btn" id="sr-add-cart" style="padding:0.65rem 1.25rem;">Add to Cart</button>
+                        <a href="car-detail.html?name='70%20Plymouth%20Superbird" id="sr-detail-link" class="cta-btn-secondary" style="padding:0.62rem 1.2rem;">Inspect Details</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="hw3d-stage hw3d-stage-compact" id="showroom-3d-stage">
+                        <span class="hw3d-hint">Drag to spin • Scroll reacts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal Glass Filter Command Bar -->
+            <div class="showroom-command-bar">
+                <div class="command-bar-top">
+                    <input type="text" id="search-input" placeholder="Search model, series, color..." aria-label="Search cars">
+                    <select id="condition-filter" aria-label="Filter by condition">
+                        <option value="All">All Conditions</option>
+                        <option value="Mint on Card (MOC)">Mint on Card (MOC)</option>
+                        <option value="Loose - Mint">Loose - Mint</option>
+                        <option value="Loose - Played With">Loose - Played With</option>
+                    </select>
+                    <select id="sort-filter" aria-label="Sort listings">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="year-desc">Year: Newest First</option>
+                        <option value="year-asc">Year: Vintage First</option>
+                    </select>
+                    <div style="display:flex; flex-direction:column; gap:0.2rem;">
+                        <label for="max-price-range" style="font-size:0.76rem; font-weight:700; color:#00529B;">Max Price: <span id="max-price-label" style="color:#FF6600;">$50</span></label>
+                        <input type="range" id="max-price-range" min="10" max="50" step="1" value="50" style="width:100%; accent-color:#FF6600; cursor:pointer;">
+                    </div>
+                    <button type="button" id="reset-filters-btn" class="btn-outline" style="padding:0.6rem 1rem; font-size:0.84rem;">Reset</button>
+                </div>
+
+                <div class="command-bar-pills">
+                    <div class="topic-pills" id="category-pills" style="margin-bottom:0;">
+                        <button type="button" class="topic-pill active" data-cat="All">All Categories</button>
+                        <button type="button" class="topic-pill" data-cat="Redlines">Redlines</button>
+                        <button type="button" class="topic-pill" data-cat="Super Treasure Hunts">Super Treasure Hunts</button>
+                        <button type="button" class="topic-pill" data-cat="Mainlines">Mainlines</button>
+                        <button type="button" class="topic-pill" data-cat="Premium / RLC">Premium / RLC</button>
+                        <button type="button" class="topic-pill" data-cat="Custom Builds">Custom Builds</button>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.84rem; font-weight:700; color:#00529B; cursor:pointer;">
+                            <input type="checkbox" id="watchlist-only" style="accent-color:#FF6600; width:16px; height:16px;"> Watchlist Only
+                        </label>
+                        <div class="view-toggle-group" role="group" aria-label="Layout View">
+                            <button type="button" class="view-toggle-btn active" id="view-grid-btn">Grid</button>
+                            <button type="button" class="view-toggle-btn" id="view-list-btn">List</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Toolbar -->
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+                <span class="results-count" id="results-count">Loading listings...</span>
+                <div class="active-filter-chips" id="active-filter-chips"></div>
+            </div>
+
+            <!-- Full-Width Showroom Grid -->
+            <div class="car-listings" id="car-listings"></div>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="hw3d.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const HW = window.HWMarketplace;
+            const allCars = HW.getAllCars();
+            const searchInput = document.getElementById('search-input');
+            const condFilter = document.getElementById('condition-filter');
+            const sortFilter = document.getElementById('sort-filter');
+            const maxPriceRange = document.getElementById('max-price-range');
+            const maxPriceLabel = document.getElementById('max-price-label');
+            const watchlistOnlyInput = document.getElementById('watchlist-only');
+            const resetBtn = document.getElementById('reset-filters-btn');
+            const resultsCount = document.getElementById('results-count');
+            const activeChips = document.getElementById('active-filter-chips');
+            const carListingsContainer = document.getElementById('car-listings');
+            const catPills = document.querySelectorAll('#category-pills .topic-pill');
+            const gridBtn = document.getElementById('view-grid-btn');
+            const listBtn = document.getElementById('view-list-btn');
+
+            let activeCategory = 'All';
+
+            // Spotlight 3D car
+            const spotlightCar = allCars.find(c => c.id === 'hw-superbird-70') || allCars[0];
+            if (spotlightCar) {
+                document.getElementById('sr-title').textContent = spotlightCar.name;
+                document.getElementById('sr-desc').textContent = spotlightCar.description;
+                document.getElementById('sr-price').textContent = '$' + spotlightCar.price.toFixed(2);
+                document.getElementById('sr-detail-link').href = `car-detail.html?name=${encodeURIComponent(spotlightCar.name)}`;
+                document.getElementById('sr-add-cart').addEventListener('click', () => HW.addToCart(spotlightCar.id));
+                if (window.HW3D) {
+                    window.HW3D.createViewer(document.getElementById('showroom-3d-stage'), {
+                        bodyType: spotlightCar.bodyType,
+                        paintHex: spotlightCar.paintHex,
+                        accentHex: spotlightCar.accentHex,
+                        autoSpin: true,
+                        scrollDrive: true
+                    });
+                }
+            }
+
+            const highestPrice = Math.max(50, Math.ceil(Math.max(...allCars.map(c => c.price))));
+            maxPriceRange.max = highestPrice;
+            maxPriceRange.value = highestPrice;
+            maxPriceLabel.textContent = '$' + highestPrice;
+
+            const params = new URLSearchParams(window.location.search);
+            const initialCat = params.get('category');
+            if (initialCat) {
+                catPills.forEach(p => {
+                    const match = p.getAttribute('data-cat').toLowerCase() === initialCat.toLowerCase();
+                    p.classList.toggle('active', match);
+                    if (match) activeCategory = p.getAttribute('data-cat');
+                });
+            }
+
+            gridBtn.addEventListener('click', () => {
+                gridBtn.classList.add('active');
+                listBtn.classList.remove('active');
+                carListingsContainer.classList.remove('list-view');
+            });
+            listBtn.addEventListener('click', () => {
+                listBtn.classList.add('active');
+                gridBtn.classList.remove('active');
+                carListingsContainer.classList.add('list-view');
+            });
+
+            function renderCars(carsToRender, totalCount) {
+                resultsCount.textContent = `Showing ${carsToRender.length} of ${totalCount} verified castings`;
+                const watchlist = HW.getWatchlist();
+                const compareList = HW.getCompareList();
+
+                if (carsToRender.length === 0) {
+                    carListingsContainer.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1; background: #fff; border: 1px solid #e1e4e8; border-radius: 14px;">
+                            <div class="empty-icon">🔍</div>
+                            <h4>No Matching Castings Found</h4>
+                            <p>Try widening your max price or clearing one of your active filters.</p>
+                            <button type="button" class="cta-btn" id="inline-reset-btn" style="margin-top: 1rem;">Reset All Filters</button>
+                        </div>
+                    `;
+                    document.getElementById('inline-reset-btn').addEventListener('click', resetAll);
+                    return;
+                }
+
+                carListingsContainer.innerHTML = carsToRender.map(car => {
+                    const isSaved = watchlist.includes(car.id);
+                    const isCmp = compareList.includes(car.id);
+                    return `
+                        <article class="car-card">
+                            <div class="car-card-media">
+                                <img src="${HW.createCarSvgDataUri(car)}" alt="Hot Wheels ${HW.escapeHtml(car.name)}">
+                                <span class="card-badge">${HW.escapeHtml(car.category)}</span>
+                                <button type="button" class="watchlist-btn ${isSaved ? 'is-saved' : ''}" data-watch="${HW.escapeHtml(car.id)}" title="Save to Watchlist" aria-label="Save to Watchlist">${isSaved ? '♥' : '♡'}</button>
+                            </div>
+                            <div class="car-card-body">
+                                <span class="car-card-series">${HW.escapeHtml(car.series)} • ${car.year}</span>
+                                <h3>${HW.escapeHtml(car.name)}</h3>
+                                <div class="car-card-meta">
+                                    <span class="meta-pill">${HW.escapeHtml(car.condition)}</span>
+                                    <span class="meta-pill">${HW.escapeHtml(car.color)}</span>
+                                </div>
+                                <div class="card-utility-row">
+                                    <button type="button" class="card-util-btn" data-view-3d="${HW.escapeHtml(car.id)}">◈ 3D Inspect</button>
+                                    <button type="button" class="card-util-btn ${isCmp ? 'is-active' : ''}" data-compare="${HW.escapeHtml(car.id)}">⇄ Compare</button>
+                                </div>
+                                <div class="car-card-footer">
+                                    <p class="price">$${car.price.toFixed(2)}</p>
+                                    <div class="car-card-actions">
+                                        <button type="button" class="quick-cart-btn" data-add-cart="${HW.escapeHtml(car.id)}">+ Cart</button>
+                                        <a href="car-detail.html?name=${encodeURIComponent(car.name)}" class="view-btn">Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                carListingsContainer.querySelectorAll('[data-add-cart]').forEach(btn => {
+                    btn.addEventListener('click', () => HW.addToCart(btn.getAttribute('data-add-cart')));
+                });
+                carListingsContainer.querySelectorAll('[data-view-3d]').forEach(btn => {
+                    btn.addEventListener('click', () => HW.open3DQuickView(btn.getAttribute('data-view-3d')));
+                });
+                carListingsContainer.querySelectorAll('[data-compare]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const added = HW.toggleCompare(btn.getAttribute('data-compare'));
+                        btn.classList.toggle('is-active', added);
+                    });
+                });
+                carListingsContainer.querySelectorAll('[data-watch]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const saved = HW.toggleWatchlist(btn.getAttribute('data-watch'));
+                        btn.classList.toggle('is-saved', saved);
+                        btn.textContent = saved ? '♥' : '♡';
+                        if (watchlistOnlyInput.checked) applyFiltersAndSort();
+                    });
+                });
+
+                HW.attachCardTiltEffects(carListingsContainer);
+            }
+
+            function applyFiltersAndSort() {
+                const latestCars = HW.getAllCars();
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                const condVal = condFilter.value;
+                const maxPrice = Number(maxPriceRange.value);
+                maxPriceLabel.textContent = '$' + maxPrice;
+                const watchlistOnly = watchlistOnlyInput.checked;
+                const watchlist = HW.getWatchlist();
+                const sortMode = sortFilter.value;
+
+                const chips = [];
+                if (activeCategory !== 'All') chips.push(activeCategory);
+                if (condVal !== 'All') chips.push(condVal);
+                if (searchTerm) chips.push(`"${searchTerm}"`);
+                if (maxPrice < highestPrice) chips.push(`Max $${maxPrice}`);
+                if (watchlistOnly) chips.push('Watchlist Only');
+                activeChips.innerHTML = chips.map(c => `<span class="filter-chip">${HW.escapeHtml(c)}</span>`).join('');
+
+                let filtered = latestCars.filter(car => {
+                    const matchesCat = activeCategory === 'All' || car.category === activeCategory;
+                    const matchesCond = condVal === 'All' || car.condition === condVal;
+                    const matchesSearch = !searchTerm ||
+                        car.name.toLowerCase().includes(searchTerm) ||
+                        car.series.toLowerCase().includes(searchTerm) ||
+                        car.color.toLowerCase().includes(searchTerm);
+                    const matchesPrice = car.price <= maxPrice;
+                    const matchesWatch = !watchlistOnly || watchlist.includes(car.id);
+                    return matchesCat && matchesCond && matchesSearch && matchesPrice && matchesWatch;
+                });
+
+                const sorted = [...filtered];
+                if (sortMode === 'price-asc') sorted.sort((a, b) => a.price - b.price);
+                else if (sortMode === 'price-desc') sorted.sort((a, b) => b.price - a.price);
+                else if (sortMode === 'year-desc') sorted.sort((a, b) => b.year - a.year);
+                else if (sortMode === 'year-asc') sorted.sort((a, b) => a.year - b.year);
+
+                renderCars(sorted, latestCars.length);
+            }
+
+            function resetAll() {
+                searchInput.value = '';
+                condFilter.value = 'All';
+                sortFilter.value = 'featured';
+                activeCategory = 'All';
+                catPills.forEach(p => p.classList.toggle('active', p.getAttribute('data-cat') === 'All'));
+                maxPriceRange.value = highestPrice;
+                maxPriceLabel.textContent = '$' + highestPrice;
+                watchlistOnlyInput.checked = false;
+                applyFiltersAndSort();
+                HW.showToast('Showroom filters reset.');
+            }
+
+            catPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    catPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    activeCategory = pill.getAttribute('data-cat');
+                    applyFiltersAndSort();
+                });
+            });
+
+            searchInput.addEventListener('input', applyFiltersAndSort);
+            condFilter.addEventListener('change', applyFiltersAndSort);
+            sortFilter.addEventListener('change', applyFiltersAndSort);
+            maxPriceRange.addEventListener('input', applyFiltersAndSort);
+            watchlistOnlyInput.addEventListener('change', applyFiltersAndSort);
+            resetBtn.addEventListener('click', resetAll);
+
+            applyFiltersAndSort();
+        });
+    </script>
+</body>
+</html>
