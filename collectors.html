@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collectors - Hot Wheels Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html"><img src="images/hotwheels-logo.png" alt="Hot Wheels Logo" class="logo"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="for-sale.html">For Sale</a></li>
+                    <li><a href="collectors.html" class="active">Collectors</a></li>
+                    <li><a href="sell-your-car.html">Sell Your Car</a></li>
+                    <li><a href="community.html">Community</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="login.html?form=signup" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header page-header-angled" style="padding-bottom: 5.5rem;">
+            <div class="container">
+                <p class="breadcrumb-nav"><a href="index.html">Home</a> &gt; Collectors</p>
+                <h1>Collector's Magazine &amp; Hub</h1>
+                <p>Explore verified diecast vaults, spin signature 3D castings, and learn from top traders.</p>
+            </div>
+        </section>
+
+        <!-- Overlapping Collector of the Month Spotlight -->
+        <section class="container">
+            <div class="showroom-spotlight scroll-animation">
+                <div style="display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
+                    <img id="featured-collector-img" alt="Featured Collector VintageKing" class="featured-collector-avatar" style="width:110px; height:110px;">
+                    <div style="flex:1; min-width:220px;">
+                        <span class="bento-tag" style="background:#FF6600; color:#fff;">★ Collector of the Month</span>
+                        <h2 style="color:#ffffff; margin:0.2rem 0 0.5rem; text-align:left; width:auto;">VintageKing (John D.)</h2>
+                        <p style="color:#dce6f0; font-size:0.92rem; margin-bottom:1rem;">Authentic Redline specialist since 1985 with 218 completed safe trades and a 1,200+ car vault.</p>
+                        <button type="button" class="cta-btn" data-open-collector="vintageking" style="padding:0.6rem 1.2rem; font-size:0.9rem;">Open Full Vault</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="hw3d-stage hw3d-stage-compact" id="collector-spotlight-3d">
+                        <span class="hw3d-hint">Signature 3D • Drag or Scroll</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specialty Filter Bar + Vault Profiles -->
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin: 2.5rem 0 1.5rem;">
+                <div>
+                    <h2 style="margin:0; text-align:left;">Verified Collector Vaults</h2>
+                </div>
+                <div class="topic-pills" id="collector-specialty-pills" style="margin-bottom:0;">
+                    <button type="button" class="topic-pill active" data-spec="All">All Specialists</button>
+                    <button type="button" class="topic-pill" data-spec="Redlines">Redlines</button>
+                    <button type="button" class="topic-pill" data-spec="JDM">JDM</button>
+                    <button type="button" class="topic-pill" data-spec="Exotics">Exotics</button>
+                    <button type="button" class="topic-pill" data-spec="Originals">Originals</button>
+                </div>
+            </div>
+
+            <div class="car-listings scroll-animation" id="collectors-grid"></div>
+
+            <!-- Top 3 Trader Podium -->
+            <div class="scroll-animation" style="margin-top: 4rem;">
+                <h2>Top Traders Podium</h2>
+                <div class="podium-grid" id="collector-podium"></div>
+            </div>
+
+            <!-- Dual Resources & Virtual Swap Meet -->
+            <div class="info-grid scroll-animation" style="margin-top: 2rem; margin-bottom: 4.5rem;">
+                <div class="info-card" style="border-top: 4px solid #FF6600;">
+                    <h3>Collector Guides</h3>
+                    <ul style="list-style: none; padding: 0; line-height: 2.15; margin-top: 0.75rem;">
+                        <li><button type="button" class="resource-link-btn" data-guide="redline" style="background:none; border:none; color:#00529B; font-weight:700; cursor:pointer; text-align:left;">📘 Ultimate Redline Identification Guide &rarr;</button></li>
+                        <li><button type="button" class="resource-link-btn" data-guide="grading" style="background:none; border:none; color:#00529B; font-weight:700; cursor:pointer; text-align:left;">🔍 How to Grade Condition Like a Pro &rarr;</button></li>
+                        <li><button type="button" class="resource-link-btn" data-guide="display" style="background:none; border:none; color:#00529B; font-weight:700; cursor:pointer; text-align:left;">🗄️ Best Display Cases for Loose &amp; Carded Cars &rarr;</button></li>
+                    </ul>
+                </div>
+                <div class="info-card" style="background: linear-gradient(135deg, #00529B, #003366); color: white; border: none; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <span class="bento-tag" style="background:#FF6600; color:#fff;">Live Community Event</span>
+                        <h3 style="color: white; margin-bottom:0.5rem;">Virtual Swap Meet</h3>
+                        <p style="margin-bottom: 1.25rem; color: #dce6f0;"><strong>Saturday, 2:00 PM EST</strong> — Join verified collectors for live showcases, trade requests, and base-check Q&amp;A.</p>
+                    </div>
+                    <button type="button" id="register-event-btn" class="cta-btn" style="align-self:flex-start;">Reserve Free Seat</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="hw3d.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const HW = window.HWMarketplace;
+            const grid = document.getElementById('collectors-grid');
+            const podiumEl = document.getElementById('collector-podium');
+            const featuredImg = document.getElementById('featured-collector-img');
+            featuredImg.src = HW.createCollectorSvgDataUri(HW.COLLECTORS[0]);
+            const allCars = HW.getAllCars();
+
+            if (window.HW3D) {
+                const sigCar = allCars.find(c => c.id === HW.COLLECTORS[0].signatureCarId) || allCars[0];
+                window.HW3D.createViewer(document.getElementById('collector-spotlight-3d'), {
+                    bodyType: sigCar.bodyType,
+                    paintHex: sigCar.paintHex,
+                    accentHex: sigCar.accentHex,
+                    autoSpin: true,
+                    scrollDrive: true
+                });
+            }
+
+            const sortedByTrades = [...HW.COLLECTORS].sort((a, b) => b.tradesCompleted - a.tradesCompleted);
+            const podiumOrder = [
+                { rank: 2, label: '🥈 #2 Top Trader', data: sortedByTrades[1] },
+                { rank: 1, label: '🏆 #1 Vault Leader', data: sortedByTrades[0] },
+                { rank: 3, label: '🥉 #3 Top Trader', data: sortedByTrades[2] }
+            ];
+            podiumEl.innerHTML = podiumOrder.map(p => `
+                <article class="podium-card ${p.rank === 1 ? 'rank-1' : ''}">
+                    <span class="podium-rank">${p.label}</span>
+                    <h3 style="font-size:1.85rem; color:#00529B; margin-bottom:0.25rem;">${HW.escapeHtml(p.data.handle)}</h3>
+                    <p style="font-size:0.86rem; color:#666; margin-bottom:0.75rem;">${HW.escapeHtml(p.data.specialty)}</p>
+                    <p style="font-size:1.25rem; font-weight:700; color:#FF6600; margin-bottom:0.9rem;">${p.data.tradesCompleted} Safe Trades</p>
+                    <button type="button" class="btn-outline" data-open-collector="${HW.escapeHtml(p.data.id)}" style="font-size:0.82rem; padding:0.45rem 0.9rem;">Inspect Vault</button>
+                </article>
+            `).join('');
+
+            const GUIDES = {
+                redline: {
+                    title: 'Ultimate Redline Identification Guide',
+                    body: `<p style="color:#555; margin-bottom:0.85rem;">Original Redline Hot Wheels were produced from <strong>1968 to 1977</strong> and feature a signature thin red stripe printed onto the tire sidewall.</p>
+                           <ul style="padding-left:1.2rem; color:#555; line-height:1.8;">
+                             <li><strong>Base Stamp:</strong> Look for "Hong Kong" or "U.S.A." stamped cleanly on the metal chassis.</li>
+                             <li><strong>Spectraflame Paint:</strong> Translucent candy lacquer applied over polished zinc-alloy zamac.</li>
+                             <li><strong>Axles:</strong> Early 1968–1969 models use bent-wire torsion suspension rather than capped axle tubes.</li>
+                           </ul>`
+                },
+                grading: {
+                    title: 'How to Grade Condition Like a Pro',
+                    body: `<ul style="padding-left:1.2rem; color:#555; line-height:1.9;">
+                             <li><strong>Mint on Card (MOC):</strong> Crisp corners, uncracked clear blister, zero J-hook creases, and factory-fresh car.</li>
+                             <li><strong>Loose - Mint:</strong> Unpackaged car with zero paint chips, straight axles, and clean chrome/tampos.</li>
+                             <li><strong>Loose - Played With:</strong> Light edge wear, minor axle play, or micro-scratches consistent with gentle track use.</li>
+                           </ul>`
+                },
+                display: {
+                    title: 'Best Display Cases for Loose & Carded Cars',
+                    body: `<p style="color:#555; margin-bottom:0.85rem;">Protect your collection from dust, humidity, and UV fading:</p>
+                           <ul style="padding-left:1.2rem; color:#555; line-height:1.8;">
+                             <li><strong>Clamshell Protectors:</strong> Acid-free PET cases keep mainline and RLC cards flat and corner-safe.</li>
+                             <li><strong>Acrylic Wall Cases:</strong> 48- or 60-slot hinged acrylic displays keep loose castings dust-free.</li>
+                             <li><strong>Storage Tip:</strong> Avoid direct sunlight near windows to preserve Spectraflame paint and blister clarity.</li>
+                           </ul>`
+                }
+            };
+
+            function openCollectorModal(collectorId) {
+                const c = HW.COLLECTORS.find(item => item.id === collectorId);
+                if (!c) return;
+                const sigCar = allCars.find(car => car.id === c.signatureCarId) || allCars[0];
+                const highlightLinks = c.highlights.map(name =>
+                    `<li><a href="car-detail.html?name=${encodeURIComponent(name)}" style="color:#00529B; font-weight:700; text-decoration:none;">🏎️ ${HW.escapeHtml(name)} &rarr;</a></li>`
+                ).join('');
+
+                HW.openModal(`Collector Showcase — ${c.handle}`, `
+                    <div style="display:flex; gap:1.25rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+                        <img src="${HW.createCollectorSvgDataUri(c)}" alt="${HW.escapeHtml(c.handle)}" style="width:110px; height:74px; border-radius:8px; object-fit:cover; border:2px solid #FF6600;">
+                        <div>
+                            <span style="font-size:0.78rem; font-weight:700; color:#FF6600; text-transform:uppercase;">${HW.escapeHtml(c.badge)}</span>
+                            <h4 style="color:#00529B; font-size:1.7rem; margin:0.15rem 0;">${HW.escapeHtml(c.handle)} (${HW.escapeHtml(c.name)})</h4>
+                            <p style="font-size:0.86rem; color:#666;">📍 ${HW.escapeHtml(c.location)} • Member since ${c.memberSince}</p>
+                        </div>
+                    </div>
+                    <div class="hw3d-stage hw3d-stage-compact" id="collector-modal-3d" style="margin-bottom:1rem;">
+                        <span class="hw3d-hint">Signature Casting: ${HW.escapeHtml(sigCar.name)}</span>
+                    </div>
+                    <p style="color:#555; margin-bottom:1rem;">${HW.escapeHtml(c.bio)}</p>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; background:#f4f7f9; padding:0.9rem; border-radius:8px; margin-bottom:1rem;">
+                        <div><strong>Collection Size:</strong> ${HW.escapeHtml(c.carsCount)}</div>
+                        <div><strong>Safe Trades:</strong> ${c.tradesCompleted} completed</div>
+                    </div>
+                    <h4 style="color:#00529B; font-size:1.25rem; margin-bottom:0.4rem;">Vault Highlights</h4>
+                    <ul style="list-style:none; padding:0; line-height:2;">${highlightLinks}</ul>
+                `);
+
+                if (window.HW3D) {
+                    window.HW3D.createViewer(document.getElementById('collector-modal-3d'), {
+                        bodyType: sigCar.bodyType,
+                        paintHex: sigCar.paintHex,
+                        accentHex: sigCar.accentHex,
+                        autoSpin: true
+                    });
+                }
+            }
+
+            function renderCollectors(specFilter) {
+                const list = HW.COLLECTORS.filter(c => {
+                    if (specFilter === 'All') return true;
+                    const text = (c.specialty + ' ' + c.badge).toLowerCase();
+                    if (specFilter === 'Redlines') return text.includes('redline');
+                    if (specFilter === 'JDM') return text.includes('jdm') || text.includes('datsun');
+                    if (specFilter === 'Exotics') return text.includes('exotic') || text.includes('hypercar');
+                    if (specFilter === 'Originals') return text.includes('original') || text.includes('bone shaker');
+                    return true;
+                });
+
+                grid.innerHTML = list.map(c => `
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="${HW.createCollectorSvgDataUri(c)}" alt="${HW.escapeHtml(c.handle)} Avatar">
+                            <span class="card-badge">${HW.escapeHtml(c.badge)}</span>
+                        </div>
+                        <div class="car-card-body">
+                            <span class="car-card-series">📍 ${HW.escapeHtml(c.location)} • Since ${c.memberSince}</span>
+                            <h3>${HW.escapeHtml(c.handle)}</h3>
+                            <p>${HW.escapeHtml(c.specialty)}</p>
+                            <div class="collector-card-vault">
+                                ${c.highlights.slice(0, 2).map(h => `<a href="car-detail.html?name=${encodeURIComponent(h)}" class="vault-chip">🏎️ ${HW.escapeHtml(h)}</a>`).join('')}
+                            </div>
+                            <div class="car-card-footer">
+                                <p class="price">${HW.escapeHtml(c.carsCount)} Cars</p>
+                                <button type="button" class="view-btn" data-open-collector="${HW.escapeHtml(c.id)}">View Vault &amp; 3D</button>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+
+                HW.attachCardTiltEffects(grid);
+                grid.querySelectorAll('[data-open-collector]').forEach(btn => {
+                    btn.addEventListener('click', () => openCollectorModal(btn.getAttribute('data-open-collector')));
+                });
+            }
+
+            renderCollectors('All');
+
+            document.querySelectorAll('#collector-specialty-pills .topic-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    document.querySelectorAll('#collector-specialty-pills .topic-pill').forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    renderCollectors(pill.getAttribute('data-spec'));
+                });
+            });
+
+            document.querySelectorAll('[data-open-collector]').forEach(btn => {
+                btn.addEventListener('click', () => openCollectorModal(btn.getAttribute('data-open-collector')));
+            });
+
+            document.querySelectorAll('[data-guide]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const g = GUIDES[btn.getAttribute('data-guide')];
+                    if (g) HW.openModal(g.title, g.body);
+                });
+            });
+
+            document.getElementById('register-event-btn').addEventListener('click', () => {
+                HW.openModal('Register for Virtual Swap Meet', `
+                    <form id="swap-meet-form">
+                        <p style="color:#555; margin-bottom:1rem;">Reserve a free demo seat for our live collector showcase and swap meet.</p>
+                        <div class="form-group" style="margin-bottom:1rem;">
+                            <label for="swap-handle" style="color:#00529B; font-weight:700; display:block; margin-bottom:0.4rem;">Collector Handle</label>
+                            <input type="text" id="swap-handle" required placeholder="e.g., RedlineHunter" style="width:100%; padding:0.75rem; border:1px solid #cbd2d9; border-radius:6px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom:1.25rem;">
+                            <label for="swap-email" style="color:#00529B; font-weight:700; display:block; margin-bottom:0.4rem;">Email</label>
+                            <input type="email" id="swap-email" required placeholder="you@example.com" style="width:100%; padding:0.75rem; border:1px solid #cbd2d9; border-radius:6px;">
+                        </div>
+                        <button type="submit" class="cta-btn" style="width:100%;">Confirm Registration</button>
+                    </form>
+                `);
+                document.getElementById('swap-meet-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const handle = document.getElementById('swap-handle').value.trim();
+                    HW.closeModal();
+                    HW.showToast(`Spot reserved for ${handle} at the Virtual Swap Meet!`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
