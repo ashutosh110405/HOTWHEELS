@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Wheels Marketplace — Buy, Sell &amp; Collect Diecast Cars</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html"><img src="images/hotwheels-logo.png" alt="Hot Wheels Logo" class="logo"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="for-sale.html">For Sale</a></li>
+                    <li><a href="collectors.html">Collectors</a></li>
+                    <li><a href="sell-your-car.html">Sell Your Car</a></li>
+                    <li><a href="community.html">Community</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="login.html?form=signup" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero hero-angled">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="hero-eyebrow">Verified 1:64 Diecast Marketplace</span>
+                    <h1>The Ultimate Hot Wheels Marketplace</h1>
+                    <p>Buy, sell, and inspect Redlines, Super Treasure Hunts, JDM legends, and custom builds in interactive 3D with collectors worldwide.</p>
+                    <div class="hero-actions">
+                        <a href="for-sale.html" class="cta-btn">Browse Cars For Sale</a>
+                        <a href="sell-your-car.html" class="cta-btn-secondary">Start Selling</a>
+                    </div>
+                    <div class="hero-trust-strip">
+                        <span>✓ 100% Buyer Protection</span>
+                        <span>✓ Flat 5% Seller Fee</span>
+                        <span>✓ Live 3D Model Previews</span>
+                    </div>
+                </div>
+
+                <div class="hero-3d-panel">
+                    <div class="hero-3d-topbar">
+                        <span>Interactive 3D Diecast Stage</span>
+                        <span id="hero-3d-car-badge" style="color: #FF6600;">'68 Corvette</span>
+                    </div>
+                    <div class="hw3d-stage hw3d-stage-hero" id="hero-3d-stage">
+                        <span class="hw3d-hint">Drag to orbit • Scrolls with page</span>
+                    </div>
+                    <div class="hw3d-switcher" id="hero-3d-switcher">
+                        <button type="button" class="hw3d-pill active" data-hero-car="hw-corvette-68">'68 Corvette</button>
+                        <button type="button" class="hw3d-pill" data-hero-car="hw-bone-shaker">Bone Shaker</button>
+                        <button type="button" class="hw3d-pill" data-hero-car="hw-skyline-r34">Skyline R34</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pit-Lane Live Drop Ticker -->
+        <div class="pitlane-ticker" aria-label="Featured Marketplace Drops">
+            <div class="pitlane-track" id="pitlane-track"></div>
+        </div>
+
+        <!-- Asymmetric Bento Category Mosaic -->
+        <section class="container scroll-animation" style="padding-top: 3.5rem;">
+            <div class="bento-categories">
+                <a href="for-sale.html?category=Redlines" class="bento-tile bento-tile-hero">
+                    <div>
+                        <span class="bento-tag">1968 – 1977 Vault</span>
+                        <h3>Vintage Redline Classics</h3>
+                        <p>Explore original Spectraflame Redlines, Hong Kong bases, and rare vintage casts authenticated by lifelong collectors.</p>
+                    </div>
+                    <span class="bento-arrow">Explore Vintage Classics &rarr;</span>
+                </a>
+
+                <a href="for-sale.html?category=Super%20Treasure%20Hunts" class="bento-tile bento-tile-wide">
+                    <div>
+                        <span class="bento-tag">Rare Chase Editions</span>
+                        <h3>Super Treasure Hunts</h3>
+                        <p>Track down elusive STH castings with Spectraflame paint and Real Riders rubber tires to complete your annual sets.</p>
+                    </div>
+                    <span class="bento-arrow" style="margin-top:0; white-space:nowrap;">Hunt STH Drops &rarr;</span>
+                </a>
+
+                <a href="for-sale.html?category=Premium%20%2F%20RLC" class="bento-tile" style="border-top: 4px solid #00529B;">
+                    <div>
+                        <span class="bento-tag">Car Culture &amp; RLC</span>
+                        <h3>Premium &amp; RLC</h3>
+                        <p>Metal/metal releases, Fast &amp; Furious, and Red Line Club exclusives.</p>
+                    </div>
+                    <span class="bento-arrow">Browse Premium &rarr;</span>
+                </a>
+
+                <a href="for-sale.html?category=Custom%20Builds" class="bento-tile" style="border-top: 4px solid #FF6600;">
+                    <div>
+                        <span class="bento-tag">Community Art</span>
+                        <h3>Custom Builds</h3>
+                        <p>Hand-painted, wheel-swapped 1:64 art created by verified builders.</p>
+                    </div>
+                    <span class="bento-arrow">View Customs &rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Asymmetric Featured Drops Showcase -->
+        <section class="featured-cars scroll-animation">
+            <div class="container">
+                <div class="section-header-row">
+                    <h2>Featured Drops</h2>
+                    <a href="for-sale.html" class="btn-outline">View All 24+ Listings &rarr;</a>
+                </div>
+                <div class="featured-bento" id="home-featured-bento">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Scroll-Driven 3D Garage Turntable Section -->
+        <section class="garage-3d-section scroll-animation">
+            <div class="container garage-3d-grid">
+                <div>
+                    <span class="hero-eyebrow" style="margin-bottom: 0.85rem;">Scroll-Synchronized 3D Turntable</span>
+                    <h2>Inspect Castings In 3D As You Scroll</h2>
+                    <p style="color: #dce6f0; font-size: 1.05rem;">Every casting in our marketplace features an interactive 3D model that responds to page scroll, mouse drag, and blueprint wireframe mode—so you can inspect silhouette, aero wings, and paint finish before you buy.</p>
+
+                    <div class="telemetry-card">
+                        <div class="telemetry-row">
+                            <div><strong id="garage-3d-scale">1:64</strong><span>Scale Ratio</span></div>
+                            <div><strong id="garage-3d-angle">0°</strong><span>Scroll Orbit</span></div>
+                            <div><strong id="garage-3d-series">HW Exotics</strong><span>Active Series</span></div>
+                        </div>
+                    </div>
+
+                    <div class="hw3d-toolbar">
+                        <button type="button" class="cta-btn" id="garage-3d-next">Next 3D Casting</button>
+                        <button type="button" class="cta-btn-secondary" id="garage-3d-wire">Blueprint Mode</button>
+                        <a href="car-detail.html?name=Porsche%20911%20GT3%20RS" id="garage-3d-detail-link" class="cta-btn-secondary">Open Details</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="hw3d-stage hw3d-stage-detail" id="garage-3d-stage">
+                        <span class="hw3d-hint" id="garage-3d-name">Porsche 911 GT3 RS • Drag or Scroll</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works scroll-animation">
+            <div class="container">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-icon">1</div>
+                        <h3>Find &amp; Compare</h3>
+                        <p>Filter verified listings by series, era, condition, and compare up to 3 castings side-by-side.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">2</div>
+                        <h3>Inspect &amp; Purchase</h3>
+                        <p>Preview cars in interactive 3D, add them to your Garage Cart, and check out with Buyer Protection.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">3</div>
+                        <h3>Get It Shipped</h3>
+                        <p>Sellers pack carded cars in rigid protector cases with tracked domestic &amp; global shipping.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section scroll-animation">
+            <div class="container">
+                <h2>Marketplace By The Numbers</h2>
+                <div class="stats-grid">
+                    <div class="stat-box"><h3 data-count-to="10000" data-count-suffix="+">10,000+</h3><p>Active Collectors</p></div>
+                    <div class="stat-box"><h3 data-count-to="50000" data-count-suffix="+">50,000+</h3><p>Diecast Cars Listed</p></div>
+                    <div class="stat-box"><h3 data-count-to="100" data-count-suffix="%">100%</h3><p>Protected Transactions</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="collectors-corner scroll-animation">
+            <div class="container">
+                <h2>Collector's Corner</h2>
+                <div class="spotlight">
+                    <img id="home-spotlight-img" alt="Collector Spotlight: John D.">
+                    <div class="spotlight-text">
+                        <h3>Meet John D. (VintageKing) — Lifelong Collector</h3>
+                        <p>John has been collecting Hot Wheels since 1985 and curates a vault of over 5,000 castings. "It's not just a hobby; it's a passion for the art, Spectraflame paint, and automotive history behind every 1:64 scale car," he shares.</p>
+                        <a href="collectors.html" class="cta-btn">Explore Collector's Hub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials scroll-animation">
+            <div class="container">
+                <h2>What Our Collectors Say</h2>
+                <div class="testimonial-cards">
+                    <div class="testimonial-card">
+                        <blockquote>"I found a rare '68 Corvette I've been searching for for years! The card arrived mint inside a protector case. Highly recommended!"</blockquote>
+                        <cite>— Mark T., Verified Buyer</cite>
+                    </div>
+                    <div class="testimonial-card">
+                        <blockquote>"Selling my duplicate Super Treasure Hunts was effortless. I listed my cars in minutes and had offers the very same afternoon."</blockquote>
+                        <cite>— Sarah L., Top Seller</cite>
+                    </div>
+                    <div class="testimonial-card">
+                        <blockquote>"The 3D turntable and side-by-side comparison make browsing JDM and Redline castings feel like a real collector showroom."</blockquote>
+                        <cite>— David P., Collector since 1998</cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="hw3d.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const HW = window.HWMarketplace;
+            const allCars = HW.getAllCars();
+            const watchlist = HW.getWatchlist();
+            const compareList = HW.getCompareList();
+
+            // Populate Pit-Lane Ticker
+            const tickerEl = document.getElementById('pitlane-track');
+            const tickerItems = allCars.slice(0, 8).map(c =>
+                `<a href="car-detail.html?name=${encodeURIComponent(c.name)}" class="pitlane-item">🏁 <span>${HW.escapeHtml(c.name)}</span> <strong>$${c.price.toFixed(2)}</strong> • ${HW.escapeHtml(c.category)}</a>`
+            ).join('');
+            tickerEl.innerHTML = tickerItems + tickerItems;
+
+            // Asymmetric Featured Bento (1 Spotlight Drop + 2 Stacked Horizontal Cards)
+            const bento = document.getElementById('home-featured-bento');
+            const featured = allCars.filter(c => c.featured).slice(0, 3);
+            const lead = featured[0];
+            const rest = featured.slice(1);
+
+            if (lead) {
+                const leadSaved = watchlist.includes(lead.id);
+                const leadCmp = compareList.includes(lead.id);
+                const stackHtml = rest.map(car => {
+                    const isSaved = watchlist.includes(car.id);
+                    const isCmp = compareList.includes(car.id);
+                    return `
+                        <article class="car-card">
+                            <div class="car-card-media">
+                                <img src="${HW.createCarSvgDataUri(car)}" alt="Hot Wheels ${HW.escapeHtml(car.name)}">
+                                <span class="card-badge">${HW.escapeHtml(car.category)}</span>
+                                <button type="button" class="watchlist-btn ${isSaved ? 'is-saved' : ''}" data-watch="${HW.escapeHtml(car.id)}" title="Save to Watchlist">${isSaved ? '♥' : '♡'}</button>
+                            </div>
+                            <div class="car-card-body">
+                                <span class="car-card-series">${HW.escapeHtml(car.series)} • ${car.year}</span>
+                                <h3>${HW.escapeHtml(car.name)}</h3>
+                                <p>${HW.escapeHtml(car.description)}</p>
+                                <div class="card-utility-row">
+                                    <button type="button" class="card-util-btn" data-view-3d="${HW.escapeHtml(car.id)}">◈ 3D Inspect</button>
+                                    <button type="button" class="card-util-btn ${isCmp ? 'is-active' : ''}" data-compare="${HW.escapeHtml(car.id)}">⇄ Compare</button>
+                                </div>
+                                <div class="car-card-footer">
+                                    <p class="price">$${car.price.toFixed(2)}</p>
+                                    <div class="car-card-actions">
+                                        <button type="button" class="quick-cart-btn" data-add-cart="${HW.escapeHtml(car.id)}">+ Cart</button>
+                                        <a href="car-detail.html?name=${encodeURIComponent(car.name)}" class="view-btn">Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                bento.innerHTML = `
+                    <article class="featured-hero-drop">
+                        <div class="featured-hero-drop-media">
+                            <div class="hw3d-stage hw3d-stage-compact" id="lead-drop-3d">
+                                <span class="hw3d-hint">Live 3D Spotlight • Drag to spin</span>
+                            </div>
+                            <span class="card-badge card-badge-orange" style="top:18px; left:18px;">Spotlight Drop</span>
+                            <button type="button" class="watchlist-btn ${leadSaved ? 'is-saved' : ''}" data-watch="${HW.escapeHtml(lead.id)}" style="top:18px; right:18px;" title="Save to Watchlist">${leadSaved ? '♥' : '♡'}</button>
+                        </div>
+                        <div class="featured-hero-drop-body">
+                            <span class="car-card-series">${HW.escapeHtml(lead.series)} • ${lead.year} • ${HW.escapeHtml(lead.condition)}</span>
+                            <h3 style="font-size:2rem; color:#00529B; margin-bottom:0.5rem;">${HW.escapeHtml(lead.name)}</h3>
+                            <p style="color:#555; margin-bottom:1rem;">${HW.escapeHtml(lead.description)}</p>
+                            <div class="car-card-meta">
+                                <span class="meta-pill">${HW.escapeHtml(lead.color)}</span>
+                                <span class="meta-pill">Seller: ${HW.escapeHtml(lead.seller)}</span>
+                                <span class="meta-pill">★ ${HW.escapeHtml(lead.rating)}</span>
+                            </div>
+                            <div class="car-card-footer" style="margin-top:auto;">
+                                <p class="price" style="font-size:1.75rem; font-weight:700; color:#FF6600;">$${lead.price.toFixed(2)}</p>
+                                <div class="car-card-actions">
+                                    <button type="button" class="btn-outline ${leadCmp ? 'is-active' : ''}" data-compare="${HW.escapeHtml(lead.id)}" style="padding:0.48rem 0.75rem; font-size:0.82rem;">Compare</button>
+                                    <button type="button" class="quick-cart-btn" data-add-cart="${HW.escapeHtml(lead.id)}">+ Cart</button>
+                                    <a href="car-detail.html?name=${encodeURIComponent(lead.name)}" class="view-btn">Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <div class="featured-stack">${stackHtml}</div>
+                `;
+
+                if (window.HW3D) {
+                    window.HW3D.createViewer(document.getElementById('lead-drop-3d'), {
+                        bodyType: lead.bodyType,
+                        paintHex: lead.paintHex,
+                        accentHex: lead.accentHex,
+                        autoSpin: true
+                    });
+                }
+
+                bento.querySelectorAll('[data-add-cart]').forEach(btn => {
+                    btn.addEventListener('click', () => HW.addToCart(btn.getAttribute('data-add-cart')));
+                });
+                bento.querySelectorAll('[data-watch]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const saved = HW.toggleWatchlist(btn.getAttribute('data-watch'));
+                        btn.classList.toggle('is-saved', saved);
+                        btn.textContent = saved ? '♥' : '♡';
+                    });
+                });
+                bento.querySelectorAll('[data-view-3d]').forEach(btn => {
+                    btn.addEventListener('click', () => HW.open3DQuickView(btn.getAttribute('data-view-3d')));
+                });
+                bento.querySelectorAll('[data-compare]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const added = HW.toggleCompare(btn.getAttribute('data-compare'));
+                        btn.classList.toggle('is-active', added);
+                    });
+                });
+                HW.attachCardTiltEffects(bento);
+            }
+
+            const spotlightImg = document.getElementById('home-spotlight-img');
+            if (spotlightImg && HW.COLLECTORS.length > 0) {
+                spotlightImg.src = HW.createCollectorSvgDataUri(HW.COLLECTORS[0]);
+            }
+
+            if (window.HW3D) {
+                const heroCar = allCars.find(c => c.id === 'hw-corvette-68') || allCars[0];
+                const heroViewer = window.HW3D.createViewer(document.getElementById('hero-3d-stage'), {
+                    bodyType: heroCar.bodyType,
+                    paintHex: heroCar.paintHex,
+                    accentHex: heroCar.accentHex,
+                    autoSpin: true,
+                    scrollDrive: true
+                });
+
+                document.querySelectorAll('[data-hero-car]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('[data-hero-car]').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        const selected = allCars.find(c => c.id === btn.getAttribute('data-hero-car'));
+                        if (selected) {
+                            heroViewer.setCar(selected);
+                            document.getElementById('hero-3d-car-badge').textContent = selected.name;
+                        }
+                    });
+                });
+
+                const showcasePool = [
+                    allCars.find(c => c.id === 'hw-porsche-gt3'),
+                    allCars.find(c => c.id === 'hw-charger-70'),
+                    allCars.find(c => c.id === 'hw-datsun-510'),
+                    allCars.find(c => c.id === 'hw-chevy-pickup-69')
+                ].filter(Boolean);
+                let idx = 0;
+
+                const garageViewer = window.HW3D.createViewer(document.getElementById('garage-3d-stage'), {
+                    bodyType: showcasePool[0].bodyType,
+                    paintHex: showcasePool[0].paintHex,
+                    accentHex: showcasePool[0].accentHex,
+                    autoSpin: false,
+                    scrollDrive: true,
+                    zoom: 1.06
+                });
+
+                function syncGarageInfo() {
+                    const car = showcasePool[idx];
+                    garageViewer.setCar(car);
+                    document.getElementById('garage-3d-series').textContent = car.series;
+                    document.getElementById('garage-3d-name').textContent = `${car.name} • Drag or Scroll`;
+                    document.getElementById('garage-3d-detail-link').href = `car-detail.html?name=${encodeURIComponent(car.name)}`;
+                }
+                syncGarageInfo();
+
+                document.getElementById('garage-3d-next').addEventListener('click', () => {
+                    idx = (idx + 1) % showcasePool.length;
+                    syncGarageInfo();
+                });
+
+                let wired = false;
+                document.getElementById('garage-3d-wire').addEventListener('click', (e) => {
+                    wired = !wired;
+                    garageViewer.setWireframe(wired);
+                    e.currentTarget.textContent = wired ? 'Solid Paint' : 'Blueprint Mode';
+                });
+
+                const angleEl = document.getElementById('garage-3d-angle');
+                window.addEventListener('scroll', () => {
+                    const deg = Math.round((window.scrollY * 0.18) % 360);
+                    angleEl.textContent = deg + '°';
+                }, { passive: true });
+            }
+        });
+    </script>
+</body>
+</html>
