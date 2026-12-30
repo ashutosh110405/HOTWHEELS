@@ -2340,49 +2340,6 @@ footer {
     text-transform: uppercase;
 }
 
-/* Card 3D Quick-View & Compare Buttons */
-.card-3d-btn {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    background: rgba(0, 34, 68, 0.88);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.card-3d-btn:hover {
-    background: var(--hw-orange);
-    border-color: var(--hw-orange);
-}
-
-.card-compare-btn {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    background: rgba(255, 255, 255, 0.92);
-    color: var(--hw-blue);
-    border: 1px solid var(--border-color);
-    padding: 0.22rem 0.55rem;
-    border-radius: 4px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.card-compare-btn.is-active,
-.card-compare-btn:hover {
-    background: var(--hw-orange);
-    color: #ffffff;
-    border-color: var(--hw-orange);
-}
-
 /* Floating Compare Tray */
 .compare-tray {
     position: fixed;
@@ -3486,5 +3443,299 @@ footer {
 
     .silhouette-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================================
+   20. Photo Dropzone, Sparkline, Grading Scorecard, My Garage & Night Track Mode
+   ========================================================================== */
+
+.photo-dropzone {
+    border: 2px dashed #cbd2d9;
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    text-align: center;
+    background: var(--bg-page);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.photo-dropzone:hover,
+.photo-dropzone.drag-over {
+    border-color: var(--hw-orange);
+    background: rgba(255, 102, 0, 0.06);
+}
+
+.price-sparkline-svg {
+    width: 100%;
+    max-width: 360px;
+    height: 92px;
+    display: block;
+}
+
+.grading-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.grade-box {
+    background: var(--bg-page);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+}
+
+.grade-bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--border-color);
+    overflow: hidden;
+    margin-top: 0.45rem;
+}
+
+.grade-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--hw-blue), var(--hw-orange));
+    border-radius: 999px;
+}
+
+.garage-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.25rem;
+    margin-top: -2.25rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.garage-kpi-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--hw-orange);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.garage-kpi-card span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--text-muted);
+    display: block;
+}
+
+.garage-kpi-card strong {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--hw-blue);
+    letter-spacing: 1px;
+}
+
+.garage-row-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.35rem;
+    margin-bottom: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Night Track Showroom Mode (preserves exact blue + orange brand identity) */
+[data-theme="night"] {
+    --bg-page: #071322;
+    --bg-surface: #0d1f36;
+    --bg-subtle: #09182b;
+    --text-primary: #eef3f8;
+    --text-secondary: #c5d1de;
+    --text-muted: #93a6bc;
+    --border-color: #1c3554;
+}
+
+[data-theme="night"] body {
+    background-image: radial-gradient(rgba(255, 102, 0, 0.08) 1px, transparent 1px);
+}
+
+[data-theme="night"] h2,
+[data-theme="night"] .car-card h3,
+[data-theme="night"] .car-info h1,
+[data-theme="night"] .text-container h1,
+[data-theme="night"] .info-card h3,
+[data-theme="night"] .info-card h4,
+[data-theme="night"] .step h3,
+[data-theme="night"] .spotlight-text h3,
+[data-theme="night"] .bento-tile h3,
+[data-theme="night"] .podium-card h3,
+[data-theme="night"] .garage-kpi-card strong,
+[data-theme="night"] .qs-row strong,
+[data-theme="night"] .form-container label,
+[data-theme="night"] .filter-label,
+[data-theme="night"] .sidebar h3,
+[data-theme="night"] .paddock-box h3,
+[data-theme="night"] .terms-toc h3,
+[data-theme="night"] .auth-title,
+[data-theme="night"] .faq-question-btn,
+[data-theme="night"] .thread-card-modern h3,
+[data-theme="night"] .cart-item-info h5,
+[data-theme="night"] .cart-total {
+    color: #ffffff;
+}
+
+[data-theme="night"] .showroom-command-bar {
+    background: rgba(13, 31, 54, 0.94);
+}
+
+[data-theme="night"] .bento-tile-wide {
+    background: linear-gradient(120deg, #0d1f36 60%, rgba(255, 102, 0, 0.14) 100%);
+}
+
+[data-theme="night"] .podium-card.rank-1 {
+    background: linear-gradient(180deg, #0d1f36 0%, #071322 100%);
+}
+
+[data-theme="night"] .hw-modal,
+[data-theme="night"] .cart-drawer,
+[data-theme="night"] .faq-answer,
+[data-theme="night"] .detail-tab-btn.active {
+    background: #0d1f36;
+    color: var(--text-primary);
+}
+
+[data-theme="night"] input,
+[data-theme="night"] select,
+[data-theme="night"] textarea {
+    background: #071322 !important;
+    color: #eef3f8 !important;
+    border-color: #244369 !important;
+}
+
+[data-theme="night"] .btn-outline,
+[data-theme="night"] .topic-pill:not(.active),
+[data-theme="night"] .tag-chip:not(.active),
+[data-theme="night"] .card-util-btn:not(.is-active),
+[data-theme="night"] .silhouette-tile:not(.active),
+[data-theme="night"] .view-toggle-btn:not(.active),
+[data-theme="night"] .qty-btn {
+    background: #09182b;
+    color: #dce6f0;
+    border-color: #244369;
+}
+
+/* ==========================================================================
+   21. Collector Profile Page
+   ========================================================================== */
+
+.profile-banner-card {
+    background: linear-gradient(135deg, var(--hw-blue) 0%, var(--hw-navy) 100%);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-top: -2.5rem;
+    margin-bottom: 1.75rem;
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 2rem;
+    align-items: center;
+    box-shadow: 0 18px 42px rgba(0, 34, 68, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    position: relative;
+    z-index: 10;
+}
+
+.profile-identity {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.profile-avatar-crest {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 4px solid var(--hw-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    flex-shrink: 0;
+}
+
+.profile-achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.achievement-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.achievement-card.is-locked {
+    opacity: 0.55;
+    filter: grayscale(0.7);
+}
+
+.achievement-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(255, 102, 0, 0.14);
+    color: var(--hw-orange);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.achievement-card strong {
+    display: block;
+    color: var(--hw-blue);
+    font-size: 0.9rem;
+}
+
+[data-theme="night"] .achievement-card strong {
+    color: #ffffff;
+}
+
+.achievement-card small {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.review-card {
+    background: var(--bg-page);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--hw-orange);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.85rem;
+}
+
+@media (max-width: 960px) {
+    .profile-banner-card {
+        grid-template-columns: 1fr;
     }
 }
