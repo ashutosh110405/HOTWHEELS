@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up - Hot Wheels Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header></header>
+
+    <main class="auth-page-wrapper">
+        <div class="container">
+            <div class="auth-split">
+                <div class="auth-form-side">
+                    <div id="login-form-box" class="auth-form-container">
+                        <h2 class="auth-title">Login to Your Garage</h2>
+                        <p style="color: #555; margin-bottom: 0.75rem;">Welcome back to the collector community (local browser demo).</p>
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <div class="input-wrapper">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/></svg>
+                                    <input type="email" id="login-email" class="input-field" required placeholder="you@example.com">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <label for="login-password">Password</label>
+                                <div class="input-wrapper">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"><path d="M12 1c-4.418 0-8 3.582-8 8v2h-2v12h20v-12h-2v-2c0-4.418-3.582-8-8-8zm0 2c3.314 0 6 2.686 6 6v2h-12v-2c0-3.314 2.686-6 6-6zm-8 10h16v8h-16v-8z"/></svg>
+                                    <input type="password" id="login-password" class="input-field" required minlength="6" placeholder="••••••••">
+                                    <button type="button" class="password-toggle-btn" data-toggle-pw="login-password">Show</button>
+                                </div>
+                            </div>
+                            <div class="form-options" style="margin-top: 1rem;">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="remember-me">
+                                    <label for="remember-me">Remember me</label>
+                                </div>
+                                <a href="#" id="forgot-pw-link" class="forgot-password-link">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="submit-btn">Login</button>
+                        </form>
+
+                        <div style="margin-top:0.5rem; padding-top:1rem; border-top:1px solid #e1e4e8;">
+                            <p style="font-size:0.8rem; font-weight:700; color:#666; margin-bottom:0.5rem; text-transform:uppercase;">Instant Demo Collector Sign-In</p>
+                            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <button type="button" class="btn-outline demo-profile-btn" data-demo-user="VintageKing" style="padding:0.4rem 0.75rem; font-size:0.8rem;">🏁 VintageKing</button>
+                                <button type="button" class="btn-outline demo-profile-btn" data-demo-user="JDM_Dreamer" style="padding:0.4rem 0.75rem; font-size:0.8rem;">🏁 JDM_Dreamer</button>
+                                <button type="button" class="btn-outline demo-profile-btn" data-demo-user="SupercarSarah" style="padding:0.4rem 0.75rem; font-size:0.8rem;">🏁 SupercarSarah</button>
+                            </div>
+                        </div>
+
+                        <p class="toggle-prompt" style="margin-top: 1rem;">
+                            Don't have an account? <span id="show-signup" class="toggle-link">Sign up</span>
+                        </p>
+                    </div>
+
+                    <div id="signup-form-box" class="auth-form-container" style="display: none;">
+                        <h2 class="auth-title">Create Account</h2>
+                        <p style="color: #555; margin-bottom: 1rem;">Join thousands of collectors buying and selling daily.</p>
+                        <form id="signup-form">
+                            <div class="form-group">
+                                <label for="signup-username">Collector Handle</label>
+                                <div class="input-wrapper">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 22c-5.514 0-10-4.486-10-10s4.486-10 10-10 10 4.486 10 10-4.486 10-10 10zm0-12c-2.209 0-4 1.791-4 4s1.791 4 4 4 4-1.791 4-4-1.791-4-4-4zm8 10h-16v-1.428c0-2.76 2.24-5 5-5h6c2.76 0 5 2.24 5 5v1.428z"/></svg>
+                                    <input type="text" id="signup-username" class="input-field" required minlength="3" placeholder="RedlineHunter">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <label for="signup-email">Email</label>
+                                <div class="input-wrapper">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/></svg>
+                                    <input type="email" id="signup-email" class="input-field" required placeholder="you@example.com">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <label for="signup-password">Password (min 6 characters)</label>
+                                <div class="input-wrapper">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"><path d="M12 1c-4.418 0-8 3.582-8 8v2h-2v12h20v-12h-2v-2c0-4.418-3.582-8-8-8zm0 2c3.314 0 6 2.686 6 6v2h-12v-2c0-3.314 2.686-6 6-6zm-8 10h16v8h-16v-8z"/></svg>
+                                    <input type="password" id="signup-password" class="input-field" required minlength="6" placeholder="••••••••">
+                                    <button type="button" class="password-toggle-btn" data-toggle-pw="signup-password">Show</button>
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-btn" style="margin-top: 1.5rem;">Create Account</button>
+                        </form>
+                        <p class="toggle-prompt" style="margin-top: 1rem;">
+                            Already have an account? <span id="show-login" class="toggle-link">Login</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="auth-info-side">
+                    <h1 style="font-size: 3rem; margin-bottom: 1rem;">Fuel Your Passion</h1>
+                    <p style="font-size: 1.08rem; margin-bottom: 1.5rem; color: #e1e4e8;">Join the collector-first marketplace built specifically for diecast enthusiasts.</p>
+
+                    <div class="hw3d-stage hw3d-stage-compact" id="auth-3d-stage" style="margin-bottom: 1.5rem;">
+                        <span class="hw3d-hint">Garage Welcome 3D • Drag to spin</span>
+                    </div>
+
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; font-size: 1rem;">
+                            <span style="display: inline-block; width: 34px; height: 34px; background: rgba(255,255,255,0.16); border-radius: 50%; text-align: center; line-height: 34px; margin-right: 12px; font-weight: bold; color: #FF6600; flex-shrink: 0;">✓</span>
+                            Zero Listing Fees to Sell
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; font-size: 1rem;">
+                            <span style="display: inline-block; width: 34px; height: 34px; background: rgba(255,255,255,0.16); border-radius: 50%; text-align: center; line-height: 34px; margin-right: 12px; font-weight: bold; color: #FF6600; flex-shrink: 0;">✓</span>
+                            3D Diecast Showcase &amp; Compare Tools
+                        </li>
+                        <li style="display: flex; align-items: center; font-size: 1rem;">
+                            <span style="display: inline-block; width: 34px; height: 34px; background: rgba(255,255,255,0.16); border-radius: 50%; text-align: center; line-height: 34px; margin-right: 12px; font-weight: bold; color: #FF6600; flex-shrink: 0;">✓</span>
+                            Direct Forum &amp; Watchlist Access
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-grid" style="margin-top: 3rem;">
+                <div class="info-card" style="text-align: center; border-top: 4px solid #00529B;">
+                    <h3>Local Demo Session</h3>
+                    <p style="color: #555;">This site runs 100% in your browser with zero backend or database. Signing in stores a local display session in <code>localStorage</code>.</p>
+                </div>
+                <div class="info-card" style="text-align: center; border-top: 4px solid #FF6600;">
+                    <h3>Community Trusted</h3>
+                    <p style="color: #555;">Every collector profile highlights verified trade counts and specialties so you can browse and trade with confidence.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="hw3d.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const HW = window.HWMarketplace;
+            const loginBox = document.getElementById('login-form-box');
+            const signupBox = document.getElementById('signup-form-box');
+            const showSignupBtn = document.getElementById('show-signup');
+            const showLoginBtn = document.getElementById('show-login');
+
+            if (window.HW3D) {
+                window.HW3D.createViewer(document.getElementById('auth-3d-stage'), {
+                    bodyType: 'jdm',
+                    paintHex: '#FF6600',
+                    accentHex: '#FFFFFF',
+                    autoSpin: true
+                });
+            }
+
+            const showSignup = (e) => {
+                if (e) e.preventDefault();
+                loginBox.style.display = 'none';
+                signupBox.style.display = 'flex';
+            };
+
+            const showLogin = (e) => {
+                if (e) e.preventDefault();
+                signupBox.style.display = 'none';
+                loginBox.style.display = 'flex';
+            };
+
+            showSignupBtn.addEventListener('click', showSignup);
+            showLoginBtn.addEventListener('click', showLogin);
+
+            if (new URLSearchParams(window.location.search).get('form') === 'signup') {
+                showSignup();
+            }
+
+            document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const input = document.getElementById(btn.getAttribute('data-toggle-pw'));
+                    const isPw = input.type === 'password';
+                    input.type = isPw ? 'text' : 'password';
+                    btn.textContent = isPw ? 'Hide' : 'Show';
+                });
+            });
+
+            document.getElementById('forgot-pw-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                HW.openModal('Reset Password (Demo)', `
+                    <form id="reset-pw-form">
+                        <p style="color:#555; margin-bottom:1rem;">Enter your email address and we'll simulate a password reset link.</p>
+                        <input type="email" required placeholder="you@example.com" style="width:100%; padding:0.75rem; border:1px solid #cbd2d9; border-radius:6px; margin-bottom:1rem;">
+                        <button type="submit" class="cta-btn" style="width:100%;">Send Reset Link</button>
+                    </form>
+                `);
+                document.getElementById('reset-pw-form').addEventListener('submit', (ev) => {
+                    ev.preventDefault();
+                    HW.closeModal();
+                    HW.showToast('Demo password reset link sent!');
+                });
+            });
+
+            document.querySelectorAll('.demo-profile-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const username = btn.getAttribute('data-demo-user');
+                    HW.writeStorage(HW.STORAGE_KEYS.USER, { username, email: `${username.toLowerCase()}@example.com` });
+                    HW.showToast(`Signed in as ${username}!`);
+                    setTimeout(() => { window.location.href = 'for-sale.html'; }, 600);
+                });
+            });
+
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value.trim();
+                const username = email.split('@')[0] || 'Collector';
+                HW.writeStorage(HW.STORAGE_KEYS.USER, { username, email });
+                HW.showToast(`Welcome back, ${username}!`);
+                setTimeout(() => { window.location.href = 'for-sale.html'; }, 650);
+            });
+
+            document.getElementById('signup-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('signup-username').value.trim();
+                const email = document.getElementById('signup-email').value.trim();
+                HW.writeStorage(HW.STORAGE_KEYS.USER, { username, email });
+                HW.showToast(`Garage created for ${username}!`);
+                setTimeout(() => { window.location.href = 'for-sale.html'; }, 650);
+            });
+        });
+    </script>
+</body>
+</html>
