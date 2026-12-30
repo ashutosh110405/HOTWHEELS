@@ -647,7 +647,7 @@
         }
     ];
 
-    // 2. Storage Helpers (Pure Client-Side State)
+    // 2. Storage Keys & Helpers (Pure Client-Side State)
     const STORAGE_KEYS = {
         CART: 'hw_marketplace_cart_v1',
         WATCHLIST: 'hw_marketplace_watchlist_v1',
@@ -655,7 +655,14 @@
         CUSTOM_LISTINGS: 'hw_marketplace_custom_listings_v1',
         THREADS: 'hw_marketplace_threads_v1',
         THREAD_LIKES: 'hw_marketplace_thread_likes_v1',
-        USER: 'hw_marketplace_user_v1'
+        ORDERS: 'hw_marketplace_orders_v1',
+        OFFERS: 'hw_marketplace_offers_v1',
+        TRADES: 'hw_marketplace_trades_v1',
+        THEME: 'hw_marketplace_theme_v1',
+        USER: 'hw_marketplace_user_v1',
+        FOLLOWS: 'hw_marketplace_follows_v1',
+        PROFILE: 'hw_marketplace_profile_v1',
+        REVIEWS: 'hw_marketplace_reviews_v1'
     };
 
     function readStorage(key, fallback) {
@@ -680,6 +687,14 @@
         return [...custom, ...BASE_CARS];
     }
 
+    function getCustomListings() {
+        return readStorage(STORAGE_KEYS.CUSTOM_LISTINGS, []);
+    }
+
+    function saveCustomListings(list) {
+        writeStorage(STORAGE_KEYS.CUSTOM_LISTINGS, list);
+    }
+
     function getCart() {
         return readStorage(STORAGE_KEYS.CART, []);
     }
@@ -699,7 +714,18 @@
         if (existing) {
             existing.qty += 1;
         } else {
-            cart.push({ id: car.id, name: car.name, price: car.price, qty: 1, series: car.series, condition: car.condition, paintHex: car.paintHex, accentHex: car.accentHex, bodyType: car.bodyType });
+            cart.push({
+                id: car.id,
+                name: car.name,
+                price: car.price,
+                qty: 1,
+                series: car.series,
+                condition: car.condition,
+                paintHex: car.paintHex,
+                accentHex: car.accentHex,
+                bodyType: car.bodyType,
+                customImage: car.customImage || ''
+            });
         }
         saveCart(cart);
         showToast(`Added "${car.name}" to your cart.`);
@@ -741,6 +767,22 @@
         writeStorage(STORAGE_KEYS.WATCHLIST, list);
         showToast(added ? 'Saved to your Watchlist.' : 'Removed from Watchlist.');
         return added;
+    }
+
+    function getOrders() { return readStorage(STORAGE_KEYS.ORDERS, []); }
+    function getOffers() { return readStorage(STORAGE_KEYS.OFFERS, []); }
+    function getTrades() { return readStorage(STORAGE_KEYS.TRADES, []); }
+
+    function recordOffer(offer) {
+        const list = getOffers();
+        list.unshift({ ...offer, id: 'OFF-' + Date.now(), date: new Date().toLocaleDateString() });
+        writeStorage(STORAGE_KEYS.OFFERS, list);
+    }
+
+    function recordTrade(trade) {
+        const list = getTrades();
+        list.unshift({ ...trade, id: 'TRD-' + Date.now(), date: new Date().toLocaleDateString(), status: 'Pending Collector Review' });
+        writeStorage(STORAGE_KEYS.TRADES, list);
     }
 
     // Compare Tray (up to 3 cars)
@@ -830,6 +872,7 @@
             { label: 'Year', fn: c => c.year },
             { label: 'Color', fn: c => escapeHtml(c.color) },
             { label: 'Condition', fn: c => escapeHtml(c.condition) },
+            { label: 'Grade', fn: c => `${getCarGrading(c).overall}/10` },
             { label: 'Price', fn: c => `<strong style="color:#FF6600;">$${c.price.toFixed(2)}</strong>` },
             { label: 'Seller', fn: c => `${escapeHtml(c.seller)} (★ ${escapeHtml(c.rating)})` }
         ];
@@ -860,7 +903,7 @@
         `);
     }
 
-    // 3. Bespoke SVG Diecast Card & Avatar Generator (Zero Broken Images)
+    // 3. Bespoke SVG Diecast Artwork, Price Sparkline & Condition Grading
     function escapeHtml(str) {
         return String(str)
             .replace(/&/g, '&amp;')
@@ -965,6 +1008,13 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
+    function getCarImage(car, viewMode = 'card') {
+        if (viewMode === 'card' && car && car.customImage) {
+            return car.customImage;
+        }
+        return createCarSvgDataUri(car, viewMode);
+    }
+
     function createCollectorSvgDataUri(collector) {
         const bg = collector.avatarColor || '#00529B';
         const initials = (collector.handle || 'HW').slice(0, 2).toUpperCase();
@@ -984,13 +1034,62 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    // 4. Toast Notification Helper
+    function getCarGrading(car) {
+        if (car && car.grading) return car.grading;
+        const cond = (car && car.condition) || '';
+        if (cond.includes('MOC')) {
+            return { overall: '9.8', corners: 9.7, blister: 10.0, paint: 9.8, rivets: 'Factory Unspun' };
+        }
+        if (cond.includes('Loose - Mint')) {
+            return { overall: '9.3', corners: 0, blister: 0, paint: 9.5, rivets: 'Factory Clean' };
+        }
+        return { overall: '7.6', corners: 0, blister: 0, paint: 7.5, rivets: 'Original Patina' };
+    }
+
+    function createPriceSparkline(car) {
+        const base = Number(car.price) || 25;
+        const seed = (car.year || 2020) % 7;
+        const factors = [0.84, 0.89, 0.87, 0.94, 0.98, 1.0 + (seed * 0.01)];
+        const pts = factors.map(f => Number((base * f).toFixed(2)));
+        const min = Math.min(...pts);
+        const max = Math.max(...pts);
+        const avg = (pts.reduce((a, b) => a + b, 0) / pts.length).toFixed(2);
+        const deltaPct = (((pts[pts.length - 1] - pts[0]) / pts[0]) * 100).toFixed(1);
+
+        const w = 320, h = 90, pad = 12;
+        const coords = pts.map((v, i) => {
+            const x = pad + (i / (pts.length - 1)) * (w - pad * 2);
+            const y = h - pad - ((v - min) / Math.max(0.5, max - min)) * (h - pad * 2);
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+        });
+        const areaCoords = `${pad},${h - pad} ${coords.join(' ')} ${w - pad},${h - pad}`;
+        const svg = `<svg viewBox="0 0 ${w} ${h}" class="price-sparkline-svg" role="img" aria-label="30-day market value trend">
+            <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FF6600" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#FF6600" stop-opacity="0.02"/>
+                </linearGradient>
+            </defs>
+            <polygon points="${areaCoords}" fill="url(#sparkFill)"/>
+            <polyline fill="none" stroke="#FF6600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}"/>
+            ${coords.map((c, idx) => {
+                const [cx, cy] = c.split(',');
+                return `<circle cx="${cx}" cy="${cy}" r="${idx === coords.length - 1 ? 4.5 : 3}" fill="#00529B" stroke="#ffffff" stroke-width="1.5"/>`;
+            }).join('')}
+        </svg>`;
+
+        return { svg, min: min.toFixed(2), max: max.toFixed(2), avg, deltaPct };
+    }
+
+    // 4. Toast Notification Helper (aria-live)
     function showToast(message, type = 'success') {
         let container = document.getElementById('hw-toast-container');
         if (!container) {
             container = document.createElement('div');
             container.id = 'hw-toast-container';
             container.className = 'toast-container';
+            container.setAttribute('aria-live', 'polite');
+            container.setAttribute('role', 'status');
             document.body.appendChild(container);
         }
 
@@ -1006,11 +1105,60 @@
         }, 3200);
     }
 
-    // 5. Global Quick-Search Modal (Ctrl+K or Header Search)
+    // 5. Night Track Theme Toggle
+    function applyTheme(theme) {
+        if (theme === 'night') {
+            document.documentElement.setAttribute('data-theme', 'night');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        writeStorage(STORAGE_KEYS.THEME, theme);
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) {
+            btn.textContent = theme === 'night' ? '☀️' : '🌙';
+            btn.title = theme === 'night' ? 'Switch to Daylight Mode' : 'Switch to Night Track Mode';
+            btn.setAttribute('aria-label', btn.title);
+        }
+    }
+
+    // 6. Focus Trap Utility for Modals & Drawers
+    let lastFocusedEl = null;
+    function trapFocus(containerEl) {
+        const focusable = containerEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        first.focus();
+
+        containerEl._trapHandler = (e) => {
+            if (e.key !== 'Tab') return;
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        };
+        containerEl.addEventListener('keydown', containerEl._trapHandler);
+    }
+
+    function releaseFocus(containerEl) {
+        if (containerEl && containerEl._trapHandler) {
+            containerEl.removeEventListener('keydown', containerEl._trapHandler);
+            delete containerEl._trapHandler;
+        }
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus();
+            lastFocusedEl = null;
+        }
+    }
+
+    // 7. Global Quick-Search Modal (Ctrl+K or Header Search)
     function openQuickSearchModal() {
         const cars = getAllCars();
         openModal('Quick Search Marketplace (Ctrl+K)', `
-            <input type="text" id="global-quick-search-input" placeholder="Search any car, series, collector, or page..." class="faq-search-box" style="margin-top:0;" autofocus>
+            <input type="text" id="global-quick-search-input" placeholder="Search any car, series, collector, or page..." class="faq-search-box" style="margin-top:0;">
             <div id="global-quick-search-results" class="quick-search-results"></div>
         `);
 
@@ -1019,9 +1167,11 @@
 
         const pages = [
             { title: 'Browse All Cars For Sale', sub: 'Filter 24+ castings by category & condition', href: 'for-sale.html' },
-            { title: 'Sell Your Car', sub: 'Create a listing with live 3D preview', href: 'sell-your-car.html' },
+            { title: 'My Garage Dashboard', sub: 'Watchlist, custom listings, orders & trade proposals', href: 'garage.html' },
+            { title: 'Collector Profile', sub: 'Edit bio, badge, signature 3D car & view reviews', href: 'profile.html' },
+            { title: 'Sell Your Car Studio', sub: 'Create a listing with photo upload & 3D preview', href: 'sell-your-car.html' },
             { title: "Collector's Hub", sub: 'Explore verified collector vaults & 3D showcases', href: 'collectors.html' },
-            { title: 'Community Forum', sub: 'Discuss peg hunts, trades, and customs', href: 'community.html' },
+            { title: 'Community Paddock', sub: 'Discuss peg hunts, trades, and customs', href: 'community.html' },
             { title: 'FAQ & Buyer Guide', sub: 'Shipping, fees & authenticity', href: 'faq.html' }
         ];
 
@@ -1063,7 +1213,7 @@
         setTimeout(() => input.focus(), 50);
     }
 
-    // 6. Quick 3D Inspect Modal (Available on Any Car Card)
+    // 8. Quick 3D Inspect Modal
     let activeModalViewer = null;
     function open3DQuickView(carId) {
         const car = getAllCars().find(c => c.id === carId || c.name === carId);
@@ -1094,6 +1244,7 @@
                 bodyType: car.bodyType,
                 paintHex: car.paintHex,
                 accentHex: car.accentHex,
+                finish: car.finish || 'spectraflame',
                 autoSpin: true
             });
 
@@ -1126,14 +1277,95 @@
         });
     }
 
-    // 7. Unified Header & Footer + Track Scroll Bar + Cart Drawer + Shortcuts
+    // 9. Unified Header, Footer, Scroll Progress Bar, Cart Drawer & Modal
     function getCurrentPage() {
         const path = window.location.pathname.split('/').pop() || 'index.html';
         return path.toLowerCase();
     }
 
+    function renderUnifiedHeader() {
+        const headerEl = document.querySelector('header');
+        if (!headerEl) return;
+
+        const currentPage = getCurrentPage();
+        const navItems = [
+            { href: 'index.html', label: 'Home' },
+            { href: 'for-sale.html', label: 'For Sale' },
+            { href: 'collectors.html', label: 'Collectors' },
+            { href: 'sell-your-car.html', label: 'Sell Your Car' },
+            { href: 'community.html', label: 'Community' },
+            { href: 'garage.html', label: 'My Garage' }
+        ];
+
+        const user = readStorage(STORAGE_KEYS.USER, null);
+        const currentTheme = readStorage(STORAGE_KEYS.THEME, 'light');
+        const authHtml = user
+            ? `<a href="profile.html" class="collector-pill" style="text-decoration:none;" title="Open Collector Profile">🏁 ${escapeHtml(user.username)}</a>
+               <button type="button" class="login-btn logout-trigger">Log Out</button>`
+            : `<a href="profile.html" class="login-btn${currentPage === 'profile.html' ? ' is-current' : ''}">Profile</a>
+               <a href="login.html" class="login-btn${currentPage === 'login.html' ? ' is-current' : ''}">Login</a>
+               <a href="login.html?form=signup" class="signup-btn">Sign Up</a>`;
+
+        const navActive = (href) => {
+            if (href === 'for-sale.html' && currentPage === 'car-detail.html') return ' class="active"';
+            return currentPage === href ? ' class="active"' : '';
+        };
+
+        headerEl.innerHTML = `
+            <div class="container">
+                <a href="index.html"><img src="images/hotwheels-logo.png" alt="Hot Wheels Logo" class="logo"></a>
+                <button type="button" class="mobile-nav-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <nav aria-label="Main Navigation">
+                    <ul>
+                        ${navItems.map(item => `<li><a href="${item.href}"${navActive(item.href)}>${item.label}</a></li>`).join('')}
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button type="button" class="search-trigger-btn" id="theme-toggle-btn" title="${currentTheme === 'night' ? 'Switch to Daylight Mode' : 'Switch to Night Track Mode'}" aria-label="Toggle Theme">${currentTheme === 'night' ? '☀️' : '🌙'}</button>
+                    <button type="button" class="search-trigger-btn" id="open-search-btn" title="Quick Search (Ctrl+K)" aria-label="Quick Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                    <button type="button" class="cart-trigger-btn" id="open-cart-btn" aria-label="Open Garage Cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <span>Cart</span>
+                        <span class="cart-badge" id="header-cart-badge">0</span>
+                    </button>
+                    ${authHtml}
+                </div>
+            </div>
+        `;
+
+        const navToggle = headerEl.querySelector('.mobile-nav-toggle');
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                const isOpen = headerEl.classList.toggle('nav-open');
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+        }
+
+        const logoutBtn = headerEl.querySelector('.logout-trigger');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEYS.USER);
+                showToast('Signed out of your garage.');
+                renderUnifiedHeader();
+                updateCartBadge();
+            });
+        }
+
+        document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+        document.getElementById('open-search-btn').addEventListener('click', openQuickSearchModal);
+        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+            const isNight = document.documentElement.getAttribute('data-theme') === 'night';
+            applyTheme(isNight ? 'light' : 'night');
+        });
+    }
+
     function initSharedChrome() {
-        // Top orange Hot Wheels Track Scroll Progress Bar
+        applyTheme(readStorage(STORAGE_KEYS.THEME, 'light'));
+
         if (!document.getElementById('hw-scroll-progress')) {
             const bar = document.createElement('div');
             bar.id = 'hw-scroll-progress';
@@ -1147,69 +1379,8 @@
             }, { passive: true });
         }
 
-        const header = document.querySelector('header .container');
-        if (header) {
-            let userActions = header.querySelector('.user-actions');
-            if (!userActions) {
-                userActions = document.createElement('div');
-                userActions.className = 'user-actions';
-                header.appendChild(userActions);
-            }
+        renderUnifiedHeader();
 
-            const user = readStorage(STORAGE_KEYS.USER, null);
-            const currentPage = getCurrentPage();
-            const authHtml = user
-                ? `<span class="collector-pill" title="Signed in locally as ${escapeHtml(user.username)}">🏁 ${escapeHtml(user.username)}</span>
-                   <button type="button" class="login-btn logout-trigger">Log Out</button>`
-                : `<a href="login.html" class="login-btn${currentPage === 'login.html' ? ' is-current' : ''}">Login</a>
-                   <a href="login.html?form=signup" class="signup-btn">Sign Up</a>`;
-
-            userActions.innerHTML = `
-                <button type="button" class="search-trigger-btn" id="open-search-btn" title="Quick Search (Ctrl+K)" aria-label="Quick Search">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                </button>
-                <button type="button" class="cart-trigger-btn" id="open-cart-btn" aria-label="Open Garage Cart">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                    <span>Cart</span>
-                    <span class="cart-badge" id="header-cart-badge">0</span>
-                </button>
-                ${authHtml}
-            `;
-
-            const logoutBtn = userActions.querySelector('.logout-trigger');
-            if (logoutBtn) {
-                logoutBtn.addEventListener('click', () => {
-                    localStorage.removeItem(STORAGE_KEYS.USER);
-                    showToast('Signed out of your garage.');
-                    initSharedChrome();
-                });
-            }
-
-            if (!header.querySelector('.mobile-nav-toggle')) {
-                const navToggle = document.createElement('button');
-                navToggle.type = 'button';
-                navToggle.className = 'mobile-nav-toggle';
-                navToggle.setAttribute('aria-label', 'Toggle Navigation');
-                navToggle.setAttribute('aria-expanded', 'false');
-                navToggle.innerHTML = '<span></span><span></span><span></span>';
-                const nav = header.querySelector('nav');
-                if (nav) {
-                    header.insertBefore(navToggle, nav);
-                    navToggle.addEventListener('click', () => {
-                        const isOpen = document.querySelector('header').classList.toggle('nav-open');
-                        navToggle.setAttribute('aria-expanded', String(isOpen));
-                    });
-                }
-            }
-
-            const openCartBtn = document.getElementById('open-cart-btn');
-            if (openCartBtn) openCartBtn.addEventListener('click', openCartDrawer);
-
-            const openSearchBtn = document.getElementById('open-search-btn');
-            if (openSearchBtn) openSearchBtn.addEventListener('click', openQuickSearchModal);
-        }
-
-        // Standardize Footer across all pages
         const footer = document.querySelector('footer');
         if (footer) {
             footer.innerHTML = `
@@ -1225,14 +1396,16 @@
                                 <li><a href="for-sale.html">Browse Cars For Sale</a></li>
                                 <li><a href="sell-your-car.html">Sell Your Car</a></li>
                                 <li><a href="collectors.html">Collector's Hub</a></li>
-                                <li><a href="community.html">Community Forum</a></li>
+                                <li><a href="garage.html">My Garage</a></li>
+                                <li><a href="profile.html">Collector Profile</a></li>
+                                <li><a href="community.html">Community Paddock</a></li>
                             </ul>
                         </div>
                         <div class="footer-col">
-                            <h4>Support & Info</h4>
+                            <h4>Support &amp; Info</h4>
                             <ul>
                                 <li><a href="about-us.html">About Us</a></li>
-                                <li><a href="faq.html">FAQ & Buyer Guide</a></li>
+                                <li><a href="faq.html">FAQ &amp; Buyer Guide</a></li>
                                 <li><a href="contact.html">Contact Support</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
                             </ul>
@@ -1266,13 +1439,12 @@
             }
         }
 
-        // Inject Cart Drawer once
         if (!document.getElementById('hw-cart-drawer')) {
             const drawer = document.createElement('div');
             drawer.id = 'hw-cart-drawer';
             drawer.className = 'cart-drawer-backdrop';
             drawer.innerHTML = `
-                <aside class="cart-drawer" role="dialog" aria-label="Shopping Cart">
+                <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
                     <div class="cart-drawer-header">
                         <h3>Your Garage Cart</h3>
                         <button type="button" class="modal-close-btn" id="close-cart-btn" aria-label="Close Cart">&times;</button>
@@ -1289,13 +1461,12 @@
             document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
         }
 
-        // Inject Universal Modal once
         if (!document.getElementById('hw-modal-backdrop')) {
             const modal = document.createElement('div');
             modal.id = 'hw-modal-backdrop';
             modal.className = 'hw-modal-backdrop';
             modal.innerHTML = `
-                <div class="hw-modal" role="dialog" aria-modal="true">
+                <div class="hw-modal" role="dialog" aria-modal="true" aria-labelledby="hw-modal-title">
                     <div class="hw-modal-header">
                         <h3 id="hw-modal-title">Details</h3>
                         <button type="button" class="modal-close-btn" id="hw-modal-close" aria-label="Close Modal">&times;</button>
@@ -1310,7 +1481,6 @@
             document.getElementById('hw-modal-close').addEventListener('click', closeModal);
         }
 
-        // Back-to-Top button across all pages
         let btt = document.querySelector('.back-to-top');
         if (!btt) {
             btt = document.createElement('a');
@@ -1332,7 +1502,6 @@
         renderCompareTray();
     }
 
-    // Keyboard shortcut Ctrl+K / Cmd+K for quick search, Escape to close modals
     document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
@@ -1352,19 +1521,22 @@
     }
 
     function openCartDrawer() {
+        lastFocusedEl = document.activeElement;
         renderCartDrawer();
         const backdrop = document.getElementById('hw-cart-drawer');
         if (backdrop) {
             backdrop.classList.add('open');
             document.body.style.overflow = 'hidden';
+            trapFocus(backdrop.querySelector('.cart-drawer'));
         }
     }
 
     function closeCartDrawer() {
         const backdrop = document.getElementById('hw-cart-drawer');
-        if (backdrop) {
+        if (backdrop && backdrop.classList.contains('open')) {
             backdrop.classList.remove('open');
             document.body.style.overflow = '';
+            releaseFocus(backdrop.querySelector('.cart-drawer'));
         }
     }
 
@@ -1389,14 +1561,14 @@
 
         itemsEl.innerHTML = cart.map(item => `
             <div class="cart-item">
-                <img src="${createCarSvgDataUri(item)}" alt="${escapeHtml(item.name)}" class="cart-item-thumb">
+                <img src="${getCarImage(item)}" alt="${escapeHtml(item.name)}" class="cart-item-thumb">
                 <div class="cart-item-info">
                     <h5>${escapeHtml(item.name)}</h5>
                     <span class="cart-item-meta">${escapeHtml(item.series)} • $${item.price.toFixed(2)}</span>
                     <div class="cart-qty-row">
-                        <button type="button" class="qty-btn" data-cart-dec="${escapeHtml(item.id)}">-</button>
+                        <button type="button" class="qty-btn" data-cart-dec="${escapeHtml(item.id)}" aria-label="Decrease quantity">-</button>
                         <span>${item.qty}</span>
-                        <button type="button" class="qty-btn" data-cart-inc="${escapeHtml(item.id)}">+</button>
+                        <button type="button" class="qty-btn" data-cart-inc="${escapeHtml(item.id)}" aria-label="Increase quantity">+</button>
                         <button type="button" class="cart-remove-btn" data-cart-del="${escapeHtml(item.id)}">Remove</button>
                     </div>
                 </div>
@@ -1426,20 +1598,33 @@
 
         document.getElementById('demo-checkout-btn').addEventListener('click', () => {
             const orderNum = 'HW-' + Math.floor(100000 + Math.random() * 900000);
+            const orders = getOrders();
+            orders.unshift({
+                orderNum,
+                date: new Date().toLocaleDateString(),
+                items: cart.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+                total: total.toFixed(2)
+            });
+            writeStorage(STORAGE_KEYS.ORDERS, orders);
+
             saveCart([]);
             closeCartDrawer();
             openModal('Order Confirmed (Demo)', `
                 <div style="text-align:center; padding: 1rem 0;">
                     <div style="font-size:3rem; margin-bottom:0.5rem;">✅</div>
                     <h4 style="color:#00529B; font-size:1.8rem; margin-bottom:0.5rem;">Order #${orderNum}</h4>
-                    <p style="color:#555; margin-bottom:1.25rem;">Your demo checkout is complete! Because this is a static frontend showcase with no backend/database, no real payment was processed.</p>
-                    <a href="for-sale.html" class="cta-btn" style="display:inline-block;">Continue Browsing</a>
+                    <p style="color:#555; margin-bottom:1.25rem;">Your demo order has been saved to <a href="garage.html" style="color:#00529B; font-weight:700;">My Garage &rarr; Order History</a>.</p>
+                    <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+                        <a href="garage.html" class="cta-btn">View Order in Garage</a>
+                        <a href="for-sale.html" class="btn-outline">Continue Browsing</a>
+                    </div>
                 </div>
             `);
         });
     }
 
     function openModal(title, htmlContent) {
+        lastFocusedEl = document.activeElement;
         const backdrop = document.getElementById('hw-modal-backdrop');
         const titleEl = document.getElementById('hw-modal-title');
         const bodyEl = document.getElementById('hw-modal-body');
@@ -1448,6 +1633,7 @@
         bodyEl.innerHTML = htmlContent;
         backdrop.classList.add('open');
         document.body.style.overflow = 'hidden';
+        trapFocus(backdrop.querySelector('.hw-modal'));
     }
 
     function closeModal() {
@@ -1456,13 +1642,13 @@
             activeModalViewer = null;
         }
         const backdrop = document.getElementById('hw-modal-backdrop');
-        if (backdrop) {
+        if (backdrop && backdrop.classList.contains('open')) {
             backdrop.classList.remove('open');
             document.body.style.overflow = '';
+            releaseFocus(backdrop.querySelector('.hw-modal'));
         }
     }
 
-    // 8. Scroll Reveal, Animated Counters & Subtle 3D Card Tilt
     function initScrollReveal() {
         const els = document.querySelectorAll('.scroll-animation');
         if (!els.length) return;
@@ -1527,22 +1713,100 @@
         });
     }
 
-    // Expose clean API globally
+    function getFollowedCollectors() {
+        return readStorage(STORAGE_KEYS.FOLLOWS, []);
+    }
+
+    function toggleFollowCollector(collectorId) {
+        const list = getFollowedCollectors();
+        const idx = list.indexOf(collectorId);
+        let followed = false;
+        if (idx === -1) {
+            list.push(collectorId);
+            followed = true;
+        } else {
+            list.splice(idx, 1);
+        }
+        writeStorage(STORAGE_KEYS.FOLLOWS, list);
+        showToast(followed ? 'Following collector!' : 'Unfollowed collector.');
+        return followed;
+    }
+
+    function getUserProfile() {
+        const user = readStorage(STORAGE_KEYS.USER, null);
+        const saved = readStorage(STORAGE_KEYS.PROFILE, null);
+        const baseHandle = (user && user.username) ? user.username : 'CollectorGuest';
+        return {
+            id: 'me',
+            handle: (saved && saved.handle) || baseHandle,
+            name: (saved && saved.name) || 'Hot Wheels Enthusiast',
+            badge: (saved && saved.badge) || 'Verified Collector',
+            specialty: (saved && saved.specialty) || 'Redlines, JDM Legends & Custom Builds',
+            location: (saved && saved.location) || 'United States',
+            avatarColor: (saved && saved.avatarColor) || '#00529B',
+            signatureCarId: (saved && saved.signatureCarId) || 'hw-bone-shaker',
+            memberSince: (saved && saved.memberSince) || '2025',
+            bio: (saved && saved.bio) || 'Building a curated 1:64 diecast garage. Open to verified marketplace trades and collector discussions.'
+        };
+    }
+
+    function saveUserProfile(profile) {
+        writeStorage(STORAGE_KEYS.PROFILE, profile);
+        const user = readStorage(STORAGE_KEYS.USER, null);
+        if (user && profile.handle) {
+            writeStorage(STORAGE_KEYS.USER, { ...user, username: profile.handle });
+            renderUnifiedHeader();
+            updateCartBadge();
+        }
+    }
+
+    function getCollectorReviews(targetKey) {
+        const all = readStorage(STORAGE_KEYS.REVIEWS, {});
+        if (all[targetKey] && all[targetKey].length > 0) return all[targetKey];
+        return [
+            { author: 'Mark T.', rating: 5, date: '2 weeks ago', text: 'Shipped inside a rigid protector case with zero corner wear. Top-tier collector!' },
+            { author: 'Sarah L.', rating: 5, date: '1 month ago', text: 'Accurate condition grading and super fast communication.' }
+        ];
+    }
+
+    function addCollectorReview(targetKey, review) {
+        const all = readStorage(STORAGE_KEYS.REVIEWS, {});
+        const current = getCollectorReviews(targetKey);
+        all[targetKey] = [{ ...review, date: 'Just now' }, ...current];
+        writeStorage(STORAGE_KEYS.REVIEWS, all);
+    }
+
     window.HWMarketplace = {
         BASE_CARS,
         COLLECTORS,
         DEFAULT_THREADS,
         STORAGE_KEYS,
         getAllCars,
+        getCustomListings,
+        saveCustomListings,
         getCart,
         addToCart,
         getWatchlist,
         toggleWatchlist,
+        getOrders,
+        getOffers,
+        getTrades,
+        recordOffer,
+        recordTrade,
+        getFollowedCollectors,
+        toggleFollowCollector,
+        getUserProfile,
+        saveUserProfile,
+        getCollectorReviews,
+        addCollectorReview,
         getCompareList,
         toggleCompare,
         renderCompareTray,
         createCarSvgDataUri,
+        getCarImage,
         createCollectorSvgDataUri,
+        getCarGrading,
+        createPriceSparkline,
         readStorage,
         writeStorage,
         escapeHtml,
