@@ -8,24 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <a href="index.html"><img src="images/hotwheels-logo.png" alt="Hot Wheels Logo" class="logo"></a>
-            <nav>
-                <ul>
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="for-sale.html">For Sale</a></li>
-                    <li><a href="collectors.html">Collectors</a></li>
-                    <li><a href="sell-your-car.html">Sell Your Car</a></li>
-                    <li><a href="community.html">Community</a></li>
-                </ul>
-            </nav>
-            <div class="user-actions">
-                <a href="login.html" class="login-btn">Login</a>
-                <a href="login.html?form=signup" class="signup-btn">Sign Up</a>
-            </div>
-        </div>
-    </header>
+    <header></header>
 
     <main>
         <section class="hero hero-angled">
@@ -254,7 +237,7 @@
                     return `
                         <article class="car-card">
                             <div class="car-card-media">
-                                <img src="${HW.createCarSvgDataUri(car)}" alt="Hot Wheels ${HW.escapeHtml(car.name)}">
+                                <img src="${HW.getCarImage(car)}" alt="Hot Wheels ${HW.escapeHtml(car.name)}">
                                 <span class="card-badge">${HW.escapeHtml(car.category)}</span>
                                 <button type="button" class="watchlist-btn ${isSaved ? 'is-saved' : ''}" data-watch="${HW.escapeHtml(car.id)}" title="Save to Watchlist">${isSaved ? '♥' : '♡'}</button>
                             </div>
